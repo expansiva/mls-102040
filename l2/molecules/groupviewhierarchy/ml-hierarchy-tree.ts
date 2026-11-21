@@ -33,7 +33,7 @@ interface ParsedNode {
  value: string | null;
  expanded: boolean;
  disabled: boolean;
- content: string;
+ source: Element;
  children: ParsedNode[];
  id: string;
  cls: string;
@@ -42,6 +42,7 @@ interface ParsedNode {
 @customElement('groupviewhierarchy--ml-hierarchy-tree')
 export class HierarchyTreeMolecule extends MoleculeAuraElement {
  private msg: MessageType = messages.en;
+ protected usesLiveSlots = true;
 
  // ===========================================================================
  // SLOT TAGS
@@ -76,13 +77,16 @@ export class HierarchyTreeMolecule extends MoleculeAuraElement {
  private focusedNodeId: string | null = null;
 
  private nodeIdCounter: number = 0;
+ private sourceNodes: Element[] = [];
 
  // ===========================================================================
  // LIFECYCLE
  // ===========================================================================
  firstUpdated() {
+ if (this.parsedNodes.length === 0) {
  this.parseNodes();
  this.initializeExpandedState();
+ }
  }
 
  updated(changedProperties: Map<string, unknown>) {
@@ -96,7 +100,8 @@ export class HierarchyTreeMolecule extends MoleculeAuraElement {
  // ===========================================================================
  private parseNodes() {
  this.nodeIdCounter = 0;
- const nodeElements = this.getSlots('Node').filter(el => el.parentElement?.tagName.toUpperCase() !=='NODE');
+ const nodeElements = Array.from(this.children).filter(el => el.tagName.toUpperCase() === 'NODE');
+ this.sourceNodes = nodeElements;
  this.parsedNodes = nodeElements.map(el => this.parseNodeElement(el));
  }
 
@@ -110,30 +115,14 @@ export class HierarchyTreeMolecule extends MoleculeAuraElement {
  child => child.tagName.toUpperCase() ==='NODE'
  );
 
- const contentNodes = Array.from(element.childNodes).filter(node => {
- if (node.nodeType === Node.ELEMENT_NODE) {
- return (node as Element).tagName.toUpperCase() !=='NODE';
- }
- return node.nodeType === Node.TEXT_NODE && node.textContent?.trim();
- });
-
- const content = contentNodes
- .map(node => {
- if (node.nodeType === Node.ELEMENT_NODE) {
- return (node as Element).outerHTML;
- }
- return node.textContent ||'';
- })
- .join('')
- .trim();
-
  const children = childNodes.map(child => this.parseNodeElement(child));
+ childNodes.forEach(child => child.remove());
 
  return {
  value,
  expanded,
  disabled,
- content,
+ source: element,
  children,
  id,
  cls: element.getAttribute('data-class') || '',
@@ -359,8 +348,11 @@ export class HierarchyTreeMolecule extends MoleculeAuraElement {
  return this.renderLoading();
  }
 
+ const nodeElements = Array.from(this.children).filter(el => el.tagName.toUpperCase() === 'NODE');
+ if (nodeElements.length !== this.sourceNodes.length || nodeElements.some((el, index) => el !== this.sourceNodes[index] || el.childNodes.length > 0)) {
  this.parseNodes();
  this.initializeExpandedState();
+ }
 
  if (this.parsedNodes.length === 0) {
  return this.renderEmpty();
@@ -435,7 +427,7 @@ export class HierarchyTreeMolecule extends MoleculeAuraElement {
  e.stopPropagation();
  this.handleNodeClick(node);
  }}>
- ${unsafeHTML(node.content)}
+ ${this.renderLiveSlotFrom(node.source)}
  </span>
  </div>
  ${hasChildren && isExpanded ? this.renderChildren(node, level, flatNodes) : html``}
