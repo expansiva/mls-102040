@@ -2,10 +2,10 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupenterdateinterval/ml-date-interval-drag';
-import '/_102040_/l2/molecules/groupenterdateinterval/ml-date-range-dual-calendar';
-import '/_102040_/l2/molecules/groupenterdateinterval/ml-month-year-range';
-import '/_102040_/l2/molecules/groupenterdateinterval/ml-date-interval-presets';
+import '/_102040_/l2/molecules/groupenterdateinterval/ml-date-interval-drag.js';
+import '/_102040_/l2/molecules/groupenterdateinterval/ml-date-range-dual-calendar.js';
+import '/_102040_/l2/molecules/groupenterdateinterval/ml-month-year-range.js';
+import '/_102040_/l2/molecules/groupenterdateinterval/ml-date-interval-presets.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupenterdateinterval/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

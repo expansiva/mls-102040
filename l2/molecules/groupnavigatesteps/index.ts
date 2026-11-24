@@ -2,10 +2,10 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupnavigatesteps/ml-horizontal-stepper';
-import '/_102040_/l2/molecules/groupnavigatesteps/ml-vertical-stepper';
-import '/_102040_/l2/molecules/groupnavigatesteps/ml-wizard-steps';
-import '/_102040_/l2/molecules/groupnavigatesteps/ml-compact-step-indicator';
+import '/_102040_/l2/molecules/groupnavigatesteps/ml-horizontal-stepper.js';
+import '/_102040_/l2/molecules/groupnavigatesteps/ml-vertical-stepper.js';
+import '/_102040_/l2/molecules/groupnavigatesteps/ml-wizard-steps.js';
+import '/_102040_/l2/molecules/groupnavigatesteps/ml-compact-step-indicator.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupnavigatesteps/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

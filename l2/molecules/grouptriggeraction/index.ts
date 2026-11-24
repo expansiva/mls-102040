@@ -2,12 +2,12 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/grouptriggeraction/ml-button-group';
-import '/_102040_/l2/molecules/grouptriggeraction/ml-button-standard';
-import '/_102040_/l2/molecules/grouptriggeraction/ml-icon-button';
-import '/_102040_/l2/molecules/grouptriggeraction/ml-kebab-action-trigger';
-import '/_102040_/l2/molecules/grouptriggeraction/ml-pagination-control';
-import '/_102040_/l2/molecules/grouptriggeraction/ml-split-button';
+import '/_102040_/l2/molecules/grouptriggeraction/ml-button-group.js';
+import '/_102040_/l2/molecules/grouptriggeraction/ml-button-standard.js';
+import '/_102040_/l2/molecules/grouptriggeraction/ml-icon-button.js';
+import '/_102040_/l2/molecules/grouptriggeraction/ml-kebab-action-trigger.js';
+import '/_102040_/l2/molecules/grouptriggeraction/ml-pagination-control.js';
+import '/_102040_/l2/molecules/grouptriggeraction/ml-split-button.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/grouptriggeraction/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

@@ -2,8 +2,8 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupenterdatetime/ml-datetime-picker';
-import '/_102040_/l2/molecules/groupenterdatetime/ml-enter-datetime-masked-input';
+import '/_102040_/l2/molecules/groupenterdatetime/ml-datetime-picker.js';
+import '/_102040_/l2/molecules/groupenterdatetime/ml-enter-datetime-masked-input.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupenterdatetime/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

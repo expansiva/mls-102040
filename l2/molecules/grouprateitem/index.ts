@@ -2,14 +2,14 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/grouprateitem/ml-emoji-mood-scale';
-import '/_102040_/l2/molecules/grouprateitem/ml-numeric-rating-nps';
-import '/_102040_/l2/molecules/grouprateitem/ml-qualitative-feedback-tags';
-import '/_102040_/l2/molecules/grouprateitem/ml-rating-slider';
-import '/_102040_/l2/molecules/grouprateitem/ml-star-rating';
-import '/_102040_/l2/molecules/grouprateitem/ml-thumbs-rating';
-import '/_102040_/l2/molecules/grouprateitem/ml-csat-rating';
-import '/_102040_/l2/molecules/grouprateitem/ml-ces-scale';
+import '/_102040_/l2/molecules/grouprateitem/ml-emoji-mood-scale.js';
+import '/_102040_/l2/molecules/grouprateitem/ml-numeric-rating-nps.js';
+import '/_102040_/l2/molecules/grouprateitem/ml-qualitative-feedback-tags.js';
+import '/_102040_/l2/molecules/grouprateitem/ml-rating-slider.js';
+import '/_102040_/l2/molecules/grouprateitem/ml-star-rating.js';
+import '/_102040_/l2/molecules/grouprateitem/ml-thumbs-rating.js';
+import '/_102040_/l2/molecules/grouprateitem/ml-csat-rating.js';
+import '/_102040_/l2/molecules/grouprateitem/ml-ces-scale.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/grouprateitem/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

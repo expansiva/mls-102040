@@ -2,10 +2,10 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupviewhierarchy/ml-hierarchy-orgchart';
-import '/_102040_/l2/molecules/groupviewhierarchy/ml-hierarchy-tree-diagram';
-import '/_102040_/l2/molecules/groupviewhierarchy/ml-hierarchy-tree';
-import '/_102040_/l2/molecules/groupviewhierarchy/ml-view-hierarchy-mindmap';
+import '/_102040_/l2/molecules/groupviewhierarchy/ml-hierarchy-orgchart.js';
+import '/_102040_/l2/molecules/groupviewhierarchy/ml-hierarchy-tree-diagram.js';
+import '/_102040_/l2/molecules/groupviewhierarchy/ml-hierarchy-tree.js';
+import '/_102040_/l2/molecules/groupviewhierarchy/ml-view-hierarchy-mindmap.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupviewhierarchy/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

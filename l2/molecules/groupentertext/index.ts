@@ -4,14 +4,14 @@ import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
 
 // ── Component imports ───────────────────────────────────────────────────────
-import '/_102040_/l2/molecules/groupentertext/ml-address-field';
-import '/_102040_/l2/molecules/groupentertext/ml-cpf-input';
-import '/_102040_/l2/molecules/groupentertext/ml-floating-text-input';
-import '/_102040_/l2/molecules/groupentertext/ml-multiline-text';
-import '/_102040_/l2/molecules/groupentertext/ml-password-strength-input';
-import '/_102040_/l2/molecules/groupentertext/ml-phone-input';
-import '/_102040_/l2/molecules/groupentertext/ml-tag-input';
-import '/_102040_/l2/molecules/groupentertext/ml-enter-text';
+import '/_102040_/l2/molecules/groupentertext/ml-address-field.js';
+import '/_102040_/l2/molecules/groupentertext/ml-cpf-input.js';
+import '/_102040_/l2/molecules/groupentertext/ml-floating-text-input.js';
+import '/_102040_/l2/molecules/groupentertext/ml-multiline-text.js';
+import '/_102040_/l2/molecules/groupentertext/ml-password-strength-input.js';
+import '/_102040_/l2/molecules/groupentertext/ml-phone-input.js';
+import '/_102040_/l2/molecules/groupentertext/ml-tag-input.js';
+import '/_102040_/l2/molecules/groupentertext/ml-enter-text.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupentertext/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

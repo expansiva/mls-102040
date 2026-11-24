@@ -2,10 +2,10 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupenterdate/ml-compact-calendar';
-import '/_102040_/l2/molecules/groupenterdate/ml-date-picker';
-import '/_102040_/l2/molecules/groupenterdate/ml-date-shortcut-picker';
-import '/_102040_/l2/molecules/groupenterdate/ml-inline-calendar';
+import '/_102040_/l2/molecules/groupenterdate/ml-compact-calendar.js';
+import '/_102040_/l2/molecules/groupenterdate/ml-date-picker.js';
+import '/_102040_/l2/molecules/groupenterdate/ml-date-shortcut-picker.js';
+import '/_102040_/l2/molecules/groupenterdate/ml-inline-calendar.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupenterdate/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

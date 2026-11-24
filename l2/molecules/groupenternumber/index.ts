@@ -3,10 +3,9 @@ import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
 // Import molecule components
-import '/_102040_/l2/molecules/groupenternumber/ml-number-input';
-import '/_102040_/l2/molecules/groupenternumber/ml-number-stepper';
-import '/_102040_/l2/molecules/groupenternumber/ml-range-slider';
-import '/_102040_/l2/molecules/groupenternumber/ml-floating-number-input';
+import '/_102040_/l2/molecules/groupenternumber/ml-number-input.js';
+import '/_102040_/l2/molecules/groupenternumber/ml-number-stepper.js';
+import '/_102040_/l2/molecules/groupenternumber/ml-floating-number-input.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupenternumber/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 
@@ -15,7 +14,6 @@ export class GroupEnterNumberIndex extends StateLitElement {
   // ── Showcase card states ─────────────────────────────────────
   @state() private cardNumberInput: number = 42;
   @state() private cardNumberStepper: number = 5;
-  @state() private cardRangeSlider: number = 50;
   @state() private cardFloatingNumberInput: number = 3.14;
 
   // =========================================================================== HERO
@@ -84,30 +82,6 @@ export class GroupEnterNumberIndex extends StateLitElement {
                 <Helper>Choose quantity</Helper>
                 <Suffix>items</Suffix>
               </groupenternumber--ml-number-stepper>
-            </div>
-          </div>
-          <!-- Range Slider -->
-          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-            <div class="h-1 bg-amber-500 rounded-t-2xl"></div>
-            <div class="p-6">
-              <div class="flex items-center justify-between mb-1">
-                <p class="text-sm font-bold text-slate-900 dark:text-slate-50">Range Slider</p>
-                <code class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded">groupenternumber--ml-range-slider</code>
-              </div>
-              <p class="text-xs text-slate-400 mb-5">Select a value within a range</p>
-              <groupenternumber--ml-range-slider
-                name="card-range-slider"
-                .value=${this.cardRangeSlider}
-                .min=${0}
-                .max=${100}
-                .step=${5}
-                .isEditing=${true}
-                @change=${(e: CustomEvent) => { this.cardRangeSlider = e.detail.value; }}
-              >
-                <Label>Progress</Label>
-                <Helper>0 % – 100 %</Helper>
-                <Suffix>%</Suffix>
-              </groupenternumber--ml-range-slider>
             </div>
           </div>
           <!-- Floating Number Input -->

@@ -2,10 +2,10 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupviewcard/ml-vertical-card';
-import '/_102040_/l2/molecules/groupviewcard/ml-view-card-horizontal';
-import '/_102040_/l2/molecules/groupviewcard/ml-view-card-media';
-import '/_102040_/l2/molecules/groupviewcard/ml-profile-card';
+import '/_102040_/l2/molecules/groupviewcard/ml-vertical-card.js';
+import '/_102040_/l2/molecules/groupviewcard/ml-view-card-horizontal.js';
+import '/_102040_/l2/molecules/groupviewcard/ml-view-card-media.js';
+import '/_102040_/l2/molecules/groupviewcard/ml-profile-card.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupviewcard/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

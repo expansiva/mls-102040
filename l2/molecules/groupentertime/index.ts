@@ -2,9 +2,9 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupentertime/ml-clock-time-picker';
-import '/_102040_/l2/molecules/groupentertime/ml-time-scroll-picker';
-import '/_102040_/l2/molecules/groupentertime/ml-enter-time-duration';
+import '/_102040_/l2/molecules/groupentertime/ml-clock-time-picker.js';
+import '/_102040_/l2/molecules/groupentertime/ml-time-scroll-picker.js';
+import '/_102040_/l2/molecules/groupentertime/ml-enter-time-duration.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupentertime/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

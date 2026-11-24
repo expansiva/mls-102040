@@ -2,10 +2,10 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupenterboolean/ml-boolean-segmented';
-import '/_102040_/l2/molecules/groupenterboolean/ml-checkbox-preference';
-import '/_102040_/l2/molecules/groupenterboolean/ml-toggle-icon';
-import '/_102040_/l2/molecules/groupenterboolean/ml-toggle-switch';
+import '/_102040_/l2/molecules/groupenterboolean/ml-boolean-segmented.js';
+import '/_102040_/l2/molecules/groupenterboolean/ml-checkbox-preference.js';
+import '/_102040_/l2/molecules/groupenterboolean/ml-toggle-icon.js';
+import '/_102040_/l2/molecules/groupenterboolean/ml-toggle-switch.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupenterboolean/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

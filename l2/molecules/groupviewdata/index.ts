@@ -2,11 +2,11 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupviewdata/ml-card-grid';
-import '/_102040_/l2/molecules/groupviewdata/ml-timeline-view';
-import '/_102040_/l2/molecules/groupviewdata/ml-vertical-record-list';
-import '/_102040_/l2/molecules/groupviewdata/ml-calendar-view';
-import '/_102040_/l2/molecules/groupviewdata/ml-kanban-board';
+import '/_102040_/l2/molecules/groupviewdata/ml-card-grid.js';
+import '/_102040_/l2/molecules/groupviewdata/ml-timeline-view.js';
+import '/_102040_/l2/molecules/groupviewdata/ml-vertical-record-list.js';
+import '/_102040_/l2/molecules/groupviewdata/ml-calendar-view.js';
+import '/_102040_/l2/molecules/groupviewdata/ml-kanban-board.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupviewdata/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

@@ -2,8 +2,8 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupenternumberinterval/ml-number-range-slider';
-import '/_102040_/l2/molecules/groupenternumberinterval/ml-number-interval-inputs';
+import '/_102040_/l2/molecules/groupenternumberinterval/ml-number-range-slider.js';
+import '/_102040_/l2/molecules/groupenternumberinterval/ml-number-interval-inputs.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupenternumberinterval/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

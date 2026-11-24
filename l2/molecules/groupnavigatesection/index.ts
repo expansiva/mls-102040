@@ -2,11 +2,11 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupnavigatesection/ml-breadcrumb-trail';
-import '/_102040_/l2/molecules/groupnavigatesection/ml-navigate-pills';
-import '/_102040_/l2/molecules/groupnavigatesection/ml-tabs';
-import '/_102040_/l2/molecules/groupnavigatesection/ml-side-nav-scrollspy';
-import '/_102040_/l2/molecules/groupnavigatesection/ml-navigate-tabs';
+import '/_102040_/l2/molecules/groupnavigatesection/ml-breadcrumb-trail.js';
+import '/_102040_/l2/molecules/groupnavigatesection/ml-navigate-pills.js';
+import '/_102040_/l2/molecules/groupnavigatesection/ml-tabs.js';
+import '/_102040_/l2/molecules/groupnavigatesection/ml-side-nav-scrollspy.js';
+import '/_102040_/l2/molecules/groupnavigatesection/ml-navigate-tabs.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupnavigatesection/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

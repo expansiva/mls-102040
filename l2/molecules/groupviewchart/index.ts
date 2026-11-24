@@ -2,12 +2,12 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupviewchart/ml-area-chart';
-import '/_102040_/l2/molecules/groupviewchart/ml-bar-chart';
-import '/_102040_/l2/molecules/groupviewchart/ml-line-chart';
-import '/_102040_/l2/molecules/groupviewchart/ml-pie-chart';
-import '/_102040_/l2/molecules/groupviewchart/ml-scatter-plot';
-import '/_102040_/l2/molecules/groupviewchart/ml-radar-chart';
+import '/_102040_/l2/molecules/groupviewchart/ml-area-chart.js';
+import '/_102040_/l2/molecules/groupviewchart/ml-bar-chart.js';
+import '/_102040_/l2/molecules/groupviewchart/ml-line-chart.js';
+import '/_102040_/l2/molecules/groupviewchart/ml-pie-chart.js';
+import '/_102040_/l2/molecules/groupviewchart/ml-scatter-plot.js';
+import '/_102040_/l2/molecules/groupviewchart/ml-radar-chart.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupviewchart/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 @customElement('molecules--groupviewchart--index-102040')

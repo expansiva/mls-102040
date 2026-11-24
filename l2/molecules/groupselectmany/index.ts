@@ -2,12 +2,12 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupselectmany/ml-dual-list-select';
-import '/_102040_/l2/molecules/groupselectmany/ml-multi-checkbox-list';
-import '/_102040_/l2/molecules/groupselectmany/ml-multi-select-dropdown';
-import '/_102040_/l2/molecules/groupselectmany/ml-popover-multi-select';
-import '/_102040_/l2/molecules/groupselectmany/ml-tree-multi-select';
-import '/_102040_/l2/molecules/groupselectmany/ml-table-multi-select';
+import '/_102040_/l2/molecules/groupselectmany/ml-dual-list-select.js';
+import '/_102040_/l2/molecules/groupselectmany/ml-multi-checkbox-list.js';
+import '/_102040_/l2/molecules/groupselectmany/ml-multi-select-dropdown.js';
+import '/_102040_/l2/molecules/groupselectmany/ml-popover-multi-select.js';
+import '/_102040_/l2/molecules/groupselectmany/ml-tree-multi-select.js';
+import '/_102040_/l2/molecules/groupselectmany/ml-table-multi-select.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupselectmany/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

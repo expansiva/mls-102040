@@ -2,10 +2,10 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupnotifyuser/ml-notify-banner';
-import '/_102040_/l2/molecules/groupnotifyuser/ml-toast-notification';
-import '/_102040_/l2/molecules/groupnotifyuser/ml-alert-modal';
-import '/_102040_/l2/molecules/groupnotifyuser/ml-contextual-feedback';
+import '/_102040_/l2/molecules/groupnotifyuser/ml-notify-banner.js';
+import '/_102040_/l2/molecules/groupnotifyuser/ml-toast-notification.js';
+import '/_102040_/l2/molecules/groupnotifyuser/ml-alert-modal.js';
+import '/_102040_/l2/molecules/groupnotifyuser/ml-contextual-feedback.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupnotifyuser/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

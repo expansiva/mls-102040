@@ -2,12 +2,12 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupentertimeinterval/ml-time-interval-selector';
-import '/_102040_/l2/molecules/groupentertimeinterval/ml-time-interval-slider';
-import '/_102040_/l2/molecules/groupentertimeinterval/ml-work-shift-interval';
-import '/_102040_/l2/molecules/groupentertimeinterval/ml-time-interval-range';
-import '/_102040_/l2/molecules/groupentertimeinterval/ml-time-interval';
-import '/_102040_/l2/molecules/groupentertimeinterval/ml-enter-time-interval';
+import '/_102040_/l2/molecules/groupentertimeinterval/ml-time-interval-selector.js';
+import '/_102040_/l2/molecules/groupentertimeinterval/ml-time-interval-slider.js';
+import '/_102040_/l2/molecules/groupentertimeinterval/ml-work-shift-interval.js';
+import '/_102040_/l2/molecules/groupentertimeinterval/ml-time-interval-range.js';
+import '/_102040_/l2/molecules/groupentertimeinterval/ml-time-interval.js';
+import '/_102040_/l2/molecules/groupentertimeinterval/ml-enter-time-interval.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupentertimeinterval/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

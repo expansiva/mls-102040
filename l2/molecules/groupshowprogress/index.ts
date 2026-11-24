@@ -2,11 +2,11 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupshowprogress/ml-circular-progress';
-import '/_102040_/l2/molecules/groupshowprogress/ml-indeterminate-spinner';
-import '/_102040_/l2/molecules/groupshowprogress/ml-linear-progress';
-import '/_102040_/l2/molecules/groupshowprogress/ml-segmented-progress';
-import '/_102040_/l2/molecules/groupshowprogress/ml-upload-progress-indicator';
+import '/_102040_/l2/molecules/groupshowprogress/ml-circular-progress.js';
+import '/_102040_/l2/molecules/groupshowprogress/ml-indeterminate-spinner.js';
+import '/_102040_/l2/molecules/groupshowprogress/ml-linear-progress.js';
+import '/_102040_/l2/molecules/groupshowprogress/ml-segmented-progress.js';
+import '/_102040_/l2/molecules/groupshowprogress/ml-upload-progress-indicator.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupshowprogress/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

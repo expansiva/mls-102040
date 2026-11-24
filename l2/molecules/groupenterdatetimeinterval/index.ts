@@ -2,9 +2,9 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupenterdatetimeinterval/ml-datetime-interval-timeline';
-import '/_102040_/l2/molecules/groupenterdatetimeinterval/ml-enter-datetime-interval';
-import '/_102040_/l2/molecules/groupenterdatetimeinterval/ml-event-duration-interval';
+import '/_102040_/l2/molecules/groupenterdatetimeinterval/ml-datetime-interval-timeline.js';
+import '/_102040_/l2/molecules/groupenterdatetimeinterval/ml-enter-datetime-interval.js';
+import '/_102040_/l2/molecules/groupenterdatetimeinterval/ml-event-duration-interval.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupenterdatetimeinterval/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

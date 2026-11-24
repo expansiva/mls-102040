@@ -2,11 +2,11 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/groupviewmetric/ml-metric-big-number';
-import '/_102040_/l2/molecules/groupviewmetric/ml-metric-gauge';
-import '/_102040_/l2/molecules/groupviewmetric/ml-metric-card';
-import '/_102040_/l2/molecules/groupviewmetric/ml-compact-metric-sparkline';
-import '/_102040_/l2/molecules/groupviewmetric/ml-metric-trend-compare';
+import '/_102040_/l2/molecules/groupviewmetric/ml-metric-big-number.js';
+import '/_102040_/l2/molecules/groupviewmetric/ml-metric-gauge.js';
+import '/_102040_/l2/molecules/groupviewmetric/ml-metric-card.js';
+import '/_102040_/l2/molecules/groupviewmetric/ml-compact-metric-sparkline.js';
+import '/_102040_/l2/molecules/groupviewmetric/ml-metric-trend-compare.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupviewmetric/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 

@@ -2,10 +2,10 @@
 import { html, TemplateResult } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
-import '/_102040_/l2/molecules/grouplocateposition/ml-address-autocomplete';
-import '/_102040_/l2/molecules/grouplocateposition/ml-geolocation-trigger';
-import '/_102040_/l2/molecules/grouplocateposition/ml-locate-map-picker';
-import '/_102040_/l2/molecules/grouplocateposition/ml-locate-nearby';
+import '/_102040_/l2/molecules/grouplocateposition/ml-address-autocomplete.js';
+import '/_102040_/l2/molecules/grouplocateposition/ml-geolocation-trigger.js';
+import '/_102040_/l2/molecules/grouplocateposition/ml-locate-map-picker.js';
+import '/_102040_/l2/molecules/grouplocateposition/ml-locate-nearby.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/grouplocateposition/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 
