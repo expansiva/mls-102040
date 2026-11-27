@@ -135,7 +135,7 @@ private renderContent() {
 if (!this.hasSlot('CardContent')) return nothing;
 return html`
 <div class="${cn('card-content ml-text', this.getSlotClass('CardContent'))}">
-${unsafeHTML(this.getSlotContent('CardContent'))}
+${this.renderLiveSlot('CardContent')}
 </div>
 `;
 }

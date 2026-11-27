@@ -148,7 +148,7 @@ ${showPlaceholder
 
 private renderBodySection(): TemplateResult {
 const hasHeader = this.hasSlotContent('CardTitle') || this.hasSlotContent('CardDescription');
-const hasContent = this.hasSlotContent('CardContent');
+const hasContent = this.hasSlot('CardContent');
 // `hasSlot`, e não `hasSlotContent`: estes dois são VIVOS, a origem esvazia depois da projeção e
 // o `hasSlotContent` passaria a devolver falso — a seção inteira do corpo sumiria da tela a
 // partir do segundo render, levando junto a âncora do rodapé. Os de cima continuam por conteúdo
@@ -186,10 +186,9 @@ ${description
 }
 
 private renderContentSection(): TemplateResult {
-const content = this.getSlotContent('CardContent').trim();
-if (!content) return html``;
+if (!this.hasSlot('CardContent')) return html``;
 return html`
-<div class="${cn('text-sm ml-text-muted', this.getSlotClass('CardContent'))}">${unsafeHTML(content)}</div>
+<div class="${cn('text-sm ml-text-muted', this.getSlotClass('CardContent'))}">${this.renderLiveSlot('CardContent')}</div>
 `;
 }
 

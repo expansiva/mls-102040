@@ -124,7 +124,7 @@ export class ViewCardHorizontalMolecule extends MoleculeAuraElement {
     if (!this.hasSlot('CardContent')) return html``;
     return html`
       <div class="${cn('w-20 h-20 flex-shrink-0 rounded-md overflow-hidden ml-card-media', this.getSlotClass('CardContent'))}">
-        ${unsafeHTML(this.getSlotContent('CardContent'))}
+        ${this.renderLiveSlot('CardContent')}
       </div>
     `;
   }
