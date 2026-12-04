@@ -31,6 +31,9 @@ private msg: MessageType = messages.en;
 // ---------------------------------------------------------------------------
 // SLOT TAGS
 // ---------------------------------------------------------------------------
+// Each Item shows its cells by the position of the Columns, so a Column moves with its cells.
+static reorderableSlots = ['Column'];
+
 slotTags = [
 'Label',
 'Helper',

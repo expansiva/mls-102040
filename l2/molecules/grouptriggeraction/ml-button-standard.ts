@@ -17,6 +17,8 @@ export class ButtonStandardMolecule extends MoleculeAuraElement {
   // SLOT TAGS
   // ==========================================================================
   slotTags = ['Label', 'Icon'];
+  // Configuration attributes read with getAttribute (not Lit properties): the Studio offers them from this list.
+  static dataAttributes = ['data-variant'];
 
   // ==========================================================================
   // PROPERTIES — From Contract

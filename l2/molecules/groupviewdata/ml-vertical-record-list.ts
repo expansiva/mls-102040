@@ -51,6 +51,8 @@ private msg: MessageType = messages.en;
 // SLOT TAGS
 // ===========================================================================
 slotTags = ['Columns','Column','Rows','Row','Cell','Empty','Loading'];
+// Each record shows its Row's cells by the position of the Columns, so a Column moves with its cells.
+static reorderableSlots = ['Column'];
 
 // This molecule TRANSFORMS its slots: it reads Rows > Row > Cell and re-emits each Row as a
 // list item. Re-emitting cell content through innerHTML + unsafeHTML killed handlers and

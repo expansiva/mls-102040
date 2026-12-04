@@ -42,6 +42,8 @@ export class MlCardGridMolecule extends MoleculeAuraElement {
  // SLOT TAGS
  // ===========================================================================
  slotTags = ['Columns','Column','Rows','Row','CardTop','Cell','Empty','Loading'];
+ // Each card shows its Row's cells by the position of the Columns, so a Column moves with its cells.
+ static reorderableSlots = ['Column'];
 
  // This molecule TRANSFORMS its slots: it reads Rows > Row > Cell and re-emits each Row as a
  // card. Re-emitting cell content through innerHTML + unsafeHTML killed handlers and bindings,
