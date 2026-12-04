@@ -38,6 +38,8 @@ private msg: MessageType = messages.en;
 // SLOT TAGS
 // ===========================================================================
 slotTags = ['Label','Source','Track'];
+// The images are shown in the order of the Sources (the caption of image i is Track i): the Studio may reorder them.
+static reorderableSlots = ['Source'];
 // ===========================================================================
 // PROPERTIES — From Contract
 // ===========================================================================
