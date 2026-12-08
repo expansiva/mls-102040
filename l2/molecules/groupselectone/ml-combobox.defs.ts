@@ -30,14 +30,14 @@ Allow the user to choose exactly one option from a list by typing into a text fi
 - Show an optional clear (x) button when clearable = true and the field has a value; clicking it resets value to null.
 - Display items inside named group sections with a group label header when items belong to a Group slot.
 - Show a checkmark next to the currently selected option in the dropdown.
-- Render a skeleton pulse placeholder while loading = true and the dropdown is closed.
+- Render a skeleton pulse placeholder only while loading = true, the field has no focus, and no text has been typed. While loading with the list open, show the loading message inside the list. The text field stays enabled and keeps its focus and typed text.
 - Dispatch "change" when a selection is confirmed, "input" on every keystroke, "focus" on field focus, and "blur" when the component loses focus.
 - Show an error message below the field or a helper text from the Helper slot.
 - Render a compact read-only label and value display when isEditing = false.
 - Render a hidden input with the form name when the name property is set.
 
 # Constraints
-- All typing, dropdown opening, and selection must be blocked when disabled = true or loading = true.
+- All typing, dropdown opening, and selection must be blocked when disabled = true. Choosing an option stays blocked while loading = true; typing and focus stay available.
 - readonly = true must allow focus and display but block typing, dropdown opening, and selection.
 - The dropdown must not be visible while the field lacks focus, except when opened by keyboard navigation.
 - Only one option can be selected at a time; selecting a new option always replaces the previous one.

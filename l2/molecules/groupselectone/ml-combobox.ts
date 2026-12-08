@@ -35,6 +35,11 @@ const messages: Record<string, MessageType> = {
 };
 /// **collab_i18n_end**
 
+/** Skeleton only on the first load: loading, no focus, and no typed text. */
+export function comboboxShowsLoadingSkeleton(loading: boolean, inputText: string, hasFocus: boolean): boolean {
+  return loading && !hasFocus && inputText.length === 0;
+}
+
 // =============================================================================
 // TYPES
 // =============================================================================
@@ -362,7 +367,7 @@ export class MlComboboxMolecule extends MoleculeAuraElement {
       'transition focus:outline-none focus:ring-2',
       hasError ? 'ml-select-trigger-error' : '',
       this.isOpen ? 'ml-select-trigger-open' : '',
-      (this.disabled || this.loading) ? 'ml-disabled' : '',
+      this.disabled ? 'ml-disabled' : '',
       this.readonly ? 'cursor-default' : '',
       this.getSlotClass('Trigger'),
     );
@@ -551,6 +556,9 @@ export class MlComboboxMolecule extends MoleculeAuraElement {
 
     // Trailing icon sizes: chevron always at right; clear button to its left
     const inputPaddingRight = showClear ? '4rem' : '2.5rem';
+    const inputEl = this.querySelector('input[role="combobox"]');
+    const hasFocus = !!inputEl && inputEl === (this.ownerDocument ?? document).activeElement;
+    const showSkeleton = comboboxShowsLoadingSkeleton(this.loading, this.inputText, hasFocus);
 
     return html`
       <div class="${cn('w-full', this.cssClass)}">
@@ -562,7 +570,7 @@ export class MlComboboxMolecule extends MoleculeAuraElement {
         <div class="relative">
 
           <!-- Text input -->
-          ${this.loading && !this.isOpen ? this.renderLoading() : html`
+          ${showSkeleton ? this.renderLoading() : html`
             <input
               id=${inputId}
               type="text"
@@ -577,7 +585,7 @@ export class MlComboboxMolecule extends MoleculeAuraElement {
               aria-describedby=${ifDefined(hasError ? errorId : undefined)}
               aria-invalid=${hasError ? 'true' : 'false'}
               aria-required=${this.required ? 'true' : 'false'}
-              ?disabled=${this.disabled || this.loading}
+              ?disabled=${this.disabled}
               ?readonly=${this.readonly}
               placeholder=${this.placeholder || this.msg.placeholder}
               .value=${this.inputText}
