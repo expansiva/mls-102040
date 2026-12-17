@@ -1,0 +1,210 @@
+<div class="bg-white dark:bg-slate-900 min-h-screen">
+  <div class="mx-auto p-8 font-sans">
+    <header class="text-center mb-12">
+      <h1 class="text-3xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Email Input</h1>
+      <span class="inline-block px-3 py-1 bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300 rounded-full text-sm font-medium">groupEnterText</span>
+    </header>
+    <aura--molecules--playground--widget-playground-state-102020 state='{"playground":{"basic":{"value":""},"typo":{"value":"maria.souza@gmial.com"},"error":{"value":"maria.souza","error":"Enter a complete email address."},"affix":{"value":"finance@acme.com.br"},"states":{"value":"joao@empresa.com.br","disabled":false,"readonly":true,"loading":false},"viewmode":{"value":"joao@empresa.com.br","isEditing":false}}}'></aura--molecules--playground--widget-playground-state-102020>
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Basic</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Email keyboard on touch devices and email autofill.</p>
+        <demo id="demo-basic">
+          <groupentertext--ml-email-input
+            value="{{playground.basic.value}}"
+            name="email"
+            required="true">
+            <Label>Email</Label>
+          </groupentertext--ml-email-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.basic.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-basic">
+              <template>
+                <groupentertext--ml-email-input
+                  value="{{playground.basic.value}}"
+                  name="email"
+                  required="true">
+                  <Label>Email</Label>
+                </groupentertext--ml-email-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Domain typo hint</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Focus the field and leave it: the misspelled domain gets a one-click fix.</p>
+        <demo id="demo-typo">
+          <groupentertext--ml-email-input
+            value="{{playground.typo.value}}">
+            <Label>Contact email</Label>
+            <Helper>We send the receipt to this address.</Helper>
+          </groupentertext--ml-email-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.typo.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-typo">
+              <template>
+                <groupentertext--ml-email-input
+                  value="{{playground.typo.value}}">
+                  <Label>Contact email</Label>
+                  <Helper>We send the receipt to this address.</Helper>
+                </groupentertext--ml-email-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">With error</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">The page validates the format and sets the message.</p>
+        <demo id="demo-error">
+          <groupentertext--ml-email-input
+            value="{{playground.error.value}}"
+            error="{{playground.error.error}}">
+            <Label>Email</Label>
+          </groupentertext--ml-email-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.error.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="error" value="{{playground.error.error}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-error">
+              <template>
+                <groupentertext--ml-email-input
+                  value="{{playground.error.value}}"
+                  error="{{playground.error.error}}">
+                  <Label>Email</Label>
+                </groupentertext--ml-email-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Custom prefix and suffix</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">A Prefix slot replaces the default envelope icon.</p>
+        <demo id="demo-affix">
+          <groupentertext--ml-email-input
+            value="{{playground.affix.value}}">
+            <Label>Billing email</Label>
+            <Prefix>@</Prefix>
+            <Suffix>Verified</Suffix>
+          </groupentertext--ml-email-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.affix.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-affix">
+              <template>
+                <groupentertext--ml-email-input
+                  value="{{playground.affix.value}}">
+                  <Label>Billing email</Label>
+                  <Prefix>@</Prefix>
+                  <Suffix>Verified</Suffix>
+                </groupentertext--ml-email-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Disabled, read-only and loading</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Toggle the states.</p>
+        <demo id="demo-states">
+          <groupentertext--ml-email-input
+            value="{{playground.states.value}}"
+            disabled="{{playground.states.disabled}}"
+            readonly="{{playground.states.readonly}}"
+            loading="{{playground.states.loading}}">
+            <Label>Email</Label>
+          </groupentertext--ml-email-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.states.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="disabled" value="{{playground.states.disabled}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="readonly" value="{{playground.states.readonly}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="loading" value="{{playground.states.loading}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-states">
+              <template>
+                <groupentertext--ml-email-input
+                  value="{{playground.states.value}}"
+                  disabled="{{playground.states.disabled}}"
+                  readonly="{{playground.states.readonly}}"
+                  loading="{{playground.states.loading}}">
+                  <Label>Email</Label>
+                </groupentertext--ml-email-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">View mode</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Plain text, or an em dash when empty.</p>
+        <demo id="demo-viewmode">
+          <groupentertext--ml-email-input
+            value="{{playground.viewmode.value}}"
+            is-editing="{{playground.viewmode.isEditing}}">
+            <Label>Email</Label>
+          </groupentertext--ml-email-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.viewmode.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="is-editing" value="{{playground.viewmode.isEditing}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-viewmode">
+              <template>
+                <groupentertext--ml-email-input
+                  value="{{playground.viewmode.value}}"
+                  is-editing="{{playground.viewmode.isEditing}}">
+                  <Label>Email</Label>
+                </groupentertext--ml-email-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,254 @@
+<div class="bg-white dark:bg-slate-900 min-h-screen">
+  <div class="mx-auto p-8 font-sans">
+    <header class="text-center mb-12">
+      <h1 class="text-3xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Unit Number Input</h1>
+      <span class="inline-block px-3 py-1 bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300 rounded-full text-sm font-medium">groupEnterNumber</span>
+    </header>
+    <aura--molecules--playground--widget-playground-state-102020 state='{"playground":{"basic":{"value":12.5,"decimals":3,"locale":"pt-BR"},"odometer":{"value":48230,"step":100,"min":0,"locale":"pt-BR"},"stock":{"value":24,"min":0,"locale":"pt-BR"},"error":{"value":0,"decimals":1,"error":"The tank capacity must be greater than zero.","locale":"en-US"},"states":{"value":3.2,"decimals":1,"disabled":false,"readonly":false,"loading":true},"viewmode":{"value":1250.5,"decimals":1,"locale":"pt-BR","isEditing":false}}}'></aura--molecules--playground--widget-playground-state-102020>
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Weight</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">The unit is an attached block; the number is right-aligned.</p>
+        <demo id="demo-basic">
+          <groupenternumber--ml-unit-number-input
+            value="{{playground.basic.value}}"
+            decimals="{{playground.basic.decimals}}"
+            locale="{{playground.basic.locale}}"
+            name="weight">
+            <Label>Peso</Label>
+            <Suffix>kg</Suffix>
+          </groupenternumber--ml-unit-number-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-number-102020 label="value" value="{{playground.basic.value}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-number-102020 label="decimals" value="{{playground.basic.decimals}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.basic.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-basic">
+              <template>
+                <groupenternumber--ml-unit-number-input
+                  value="{{playground.basic.value}}"
+                  decimals="{{playground.basic.decimals}}"
+                  locale="{{playground.basic.locale}}"
+                  name="weight">
+                  <Label>Peso</Label>
+                  <Suffix>kg</Suffix>
+                </groupenternumber--ml-unit-number-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Odometer</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Large integers with thousand separators; arrow keys step by 100.</p>
+        <demo id="demo-odometer">
+          <groupenternumber--ml-unit-number-input
+            value="{{playground.odometer.value}}"
+            step="{{playground.odometer.step}}"
+            min="{{playground.odometer.min}}"
+            locale="{{playground.odometer.locale}}">
+            <Label>Quilometragem</Label>
+            <Suffix>km</Suffix>
+            <Helper>Leitura do painel no momento da entrega.</Helper>
+          </groupenternumber--ml-unit-number-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-number-102020 label="value" value="{{playground.odometer.value}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-number-102020 label="step" value="{{playground.odometer.step}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-number-102020 label="min" value="{{playground.odometer.min}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.odometer.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-odometer">
+              <template>
+                <groupenternumber--ml-unit-number-input
+                  value="{{playground.odometer.value}}"
+                  step="{{playground.odometer.step}}"
+                  min="{{playground.odometer.min}}"
+                  locale="{{playground.odometer.locale}}">
+                  <Label>Quilometragem</Label>
+                  <Suffix>km</Suffix>
+                  <Helper>Leitura do painel no momento da entrega.</Helper>
+                </groupenternumber--ml-unit-number-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Stock quantity</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Prefix and suffix blocks around the quantity.</p>
+        <demo id="demo-stock">
+          <groupenternumber--ml-unit-number-input
+            value="{{playground.stock.value}}"
+            min="{{playground.stock.min}}"
+            locale="{{playground.stock.locale}}">
+            <Label>Quantidade em estoque</Label>
+            <Prefix>Cx</Prefix>
+            <Suffix>un</Suffix>
+          </groupenternumber--ml-unit-number-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-number-102020 label="value" value="{{playground.stock.value}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-number-102020 label="min" value="{{playground.stock.min}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.stock.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-stock">
+              <template>
+                <groupenternumber--ml-unit-number-input
+                  value="{{playground.stock.value}}"
+                  min="{{playground.stock.min}}"
+                  locale="{{playground.stock.locale}}">
+                  <Label>Quantidade em estoque</Label>
+                  <Prefix>Cx</Prefix>
+                  <Suffix>un</Suffix>
+                </groupenternumber--ml-unit-number-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">With error</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Error set by the page.</p>
+        <demo id="demo-error">
+          <groupenternumber--ml-unit-number-input
+            value="{{playground.error.value}}"
+            decimals="{{playground.error.decimals}}"
+            error="{{playground.error.error}}"
+            locale="{{playground.error.locale}}">
+            <Label>Tank capacity</Label>
+            <Suffix>L</Suffix>
+          </groupenternumber--ml-unit-number-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-number-102020 label="value" value="{{playground.error.value}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-number-102020 label="decimals" value="{{playground.error.decimals}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="error" value="{{playground.error.error}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.error.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-error">
+              <template>
+                <groupenternumber--ml-unit-number-input
+                  value="{{playground.error.value}}"
+                  decimals="{{playground.error.decimals}}"
+                  error="{{playground.error.error}}"
+                  locale="{{playground.error.locale}}">
+                  <Label>Tank capacity</Label>
+                  <Suffix>L</Suffix>
+                </groupenternumber--ml-unit-number-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Disabled, read-only and loading</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Toggle the states.</p>
+        <demo id="demo-states">
+          <groupenternumber--ml-unit-number-input
+            value="{{playground.states.value}}"
+            decimals="{{playground.states.decimals}}"
+            disabled="{{playground.states.disabled}}"
+            readonly="{{playground.states.readonly}}"
+            loading="{{playground.states.loading}}">
+            <Label>Distance</Label>
+            <Suffix>km</Suffix>
+          </groupenternumber--ml-unit-number-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-number-102020 label="value" value="{{playground.states.value}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-number-102020 label="decimals" value="{{playground.states.decimals}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="disabled" value="{{playground.states.disabled}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="readonly" value="{{playground.states.readonly}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="loading" value="{{playground.states.loading}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-states">
+              <template>
+                <groupenternumber--ml-unit-number-input
+                  value="{{playground.states.value}}"
+                  decimals="{{playground.states.decimals}}"
+                  disabled="{{playground.states.disabled}}"
+                  readonly="{{playground.states.readonly}}"
+                  loading="{{playground.states.loading}}">
+                  <Label>Distance</Label>
+                  <Suffix>km</Suffix>
+                </groupenternumber--ml-unit-number-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">View mode</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Number followed by the unit.</p>
+        <demo id="demo-viewmode">
+          <groupenternumber--ml-unit-number-input
+            value="{{playground.viewmode.value}}"
+            decimals="{{playground.viewmode.decimals}}"
+            locale="{{playground.viewmode.locale}}"
+            is-editing="{{playground.viewmode.isEditing}}">
+            <Label>Volume</Label>
+            <Suffix>L</Suffix>
+          </groupenternumber--ml-unit-number-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-number-102020 label="value" value="{{playground.viewmode.value}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-number-102020 label="decimals" value="{{playground.viewmode.decimals}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.viewmode.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="is-editing" value="{{playground.viewmode.isEditing}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-viewmode">
+              <template>
+                <groupenternumber--ml-unit-number-input
+                  value="{{playground.viewmode.value}}"
+                  decimals="{{playground.viewmode.decimals}}"
+                  locale="{{playground.viewmode.locale}}"
+                  is-editing="{{playground.viewmode.isEditing}}">
+                  <Label>Volume</Label>
+                  <Suffix>L</Suffix>
+                </groupenternumber--ml-unit-number-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+    </section>
+  </div>
+</div>

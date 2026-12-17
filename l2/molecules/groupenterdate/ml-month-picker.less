@@ -1,0 +1,120 @@
+/// <mls fileReference="_102040_/l2/molecules/groupenterdate/ml-month-picker.less" enhancement="_102020_/l2/enhancementStyleAura"/>
+
+groupenterdate--ml-month-picker {
+  display: block;
+}
+
+groupenterdate--ml-month-picker,
+div[data-widget="groupenterdate--ml-month-picker"] {
+
+  .ml-label {
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+    font-weight: var(--font-weight-bold, 500);
+    color: var(--text-strong, #1c1b1f);
+  }
+
+  .ml-helper {
+    color: var(--text-muted, #49454f);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-error-text {
+    color: var(--status-error-text, #ef4444);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-text {
+    color: var(--text-strong, #1c1b1f);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-text-muted {
+    color: var(--text-muted, #49454f);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-disabled {
+    opacity: var(--ml-disabled-opacity, 0.5);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .ml-spinner {
+    border-color: var(--border-default, #e2e8f0);
+    border-top-color: var(--text-strong, #1c1b1f);
+  }
+
+  .ml-month-trigger {
+    background-color: var(--input-bg, var(--surface-bg, #ffffff));
+    border: var(--ml-border-width, 1px) var(--ml-border-style, solid) var(--border-default, #e2e8f0);
+    border-radius: var(--radius-small, 6px);
+    transition: border-color var(--transition-fast, 200ms ease), box-shadow var(--transition-fast, 200ms ease);
+
+    &:focus,
+    &:focus-visible {
+      outline: none;
+      border-color: var(--ml-outline-focus, #3b82f6);
+      box-shadow: 0 0 0 var(--ml-focus-ring-width, 2px) var(--focus-ring, rgba(59, 130, 246, 0.4));
+    }
+  }
+
+  .ml-month-trigger-error {
+    border-color: var(--ml-outline-error, #ef4444) !important;
+  }
+
+  .ml-month-panel {
+    background-color: var(--surface-bg, #ffffff);
+    border: var(--ml-border-width, 1px) var(--ml-border-style, solid) var(--border-default, #e2e8f0);
+    box-shadow: var(--shadow-medium, 0 4px 6px rgba(0, 0, 0, 0.1));
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-month-nav {
+    background-color: var(--surface-bg, #ffffff);
+    border-color: var(--border-default, #e2e8f0);
+    color: var(--text-muted, #49454f);
+    transition: background-color var(--transition-fast, 200ms ease);
+
+    &:not(:disabled):hover {
+      background-color: var(--surface-alt-bg, #f5f5f5);
+    }
+  }
+
+  .ml-month-cell {
+    background-color: var(--surface-bg, #ffffff);
+    border-color: transparent;
+    color: var(--text-strong, #1c1b1f);
+
+    &:not(:disabled):not(.ml-month-cell-selected):hover {
+      background-color: var(--surface-alt-bg, #f5f5f5);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 var(--ml-focus-ring-width, 2px) var(--focus-ring, rgba(59, 130, 246, 0.4));
+    }
+  }
+
+  .ml-month-cell-current {
+    border-color: var(--selected-border, #3b82f6);
+  }
+
+  .ml-month-cell-selected {
+    background-color: var(--button-primary-bg, #3b82f6);
+    border-color: var(--selected-border, #3b82f6);
+    color: var(--button-primary-text, #ffffff);
+  }
+
+  .ml-month-cell-disabled {
+    opacity: var(--ml-disabled-opacity, 0.5);
+    cursor: not-allowed;
+  }
+
+  .ml-month-action {
+    color: var(--link-text, #3b82f6);
+
+    &:not(:disabled):hover {
+      color: var(--text-strong, #1c1b1f);
+    }
+  }
+}

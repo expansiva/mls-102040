@@ -1,0 +1,233 @@
+<div class="bg-white dark:bg-slate-900 min-h-screen">
+  <div class="mx-auto p-8 font-sans">
+    <header class="text-center mb-12">
+      <h1 class="text-3xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Month Picker</h1>
+      <span class="inline-block px-3 py-1 bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300 rounded-full text-sm font-medium">groupEnterDate</span>
+    </header>
+    <aura--molecules--playground--widget-playground-state-102020 state='{"playground":{"basic":{"value":null,"locale":"pt-BR"},"selected":{"value":"2026-04-17","locale":"en-US"},"range":{"value":"2026-03-01","locale":"pt-BR","minDate":"2025-11-15","maxDate":"2026-06-30"},"error":{"value":null,"locale":"pt-BR","required":true,"error":"Escolha o mês da mensalidade."},"states":{"value":"2026-01-01","locale":"pt-BR","disabled":false,"readonly":false,"loading":true},"viewmode":{"value":"2026-09-01","locale":"pt-BR","isEditing":false}}}'></aura--molecules--playground--widget-playground-state-102020>
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Basic</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Open the panel and pick a month: the value is the first day of that month.</p>
+        <demo id="demo-basic">
+          <groupenterdate--ml-month-picker
+            value="{{playground.basic.value}}"
+            locale="{{playground.basic.locale}}"
+            name="competencia">
+            <Label>Competência</Label>
+          </groupenterdate--ml-month-picker>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.basic.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.basic.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-basic">
+              <template>
+                <groupenterdate--ml-month-picker
+                  value="{{playground.basic.value}}"
+                  locale="{{playground.basic.locale}}"
+                  name="competencia">
+                  <Label>Competência</Label>
+                </groupenterdate--ml-month-picker>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">With a value</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">An incoming value with any day shows as its month.</p>
+        <demo id="demo-selected">
+          <groupenterdate--ml-month-picker
+            value="{{playground.selected.value}}"
+            locale="{{playground.selected.locale}}">
+            <Label>Billing period</Label>
+            <Helper>Invoices of this month are included.</Helper>
+          </groupenterdate--ml-month-picker>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.selected.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.selected.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-selected">
+              <template>
+                <groupenterdate--ml-month-picker
+                  value="{{playground.selected.value}}"
+                  locale="{{playground.selected.locale}}">
+                  <Label>Billing period</Label>
+                  <Helper>Invoices of this month are included.</Helper>
+                </groupenterdate--ml-month-picker>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Min and max</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Months without any allowed day are disabled; years without any are not reachable.</p>
+        <demo id="demo-range">
+          <groupenterdate--ml-month-picker
+            value="{{playground.range.value}}"
+            locale="{{playground.range.locale}}"
+            min-date="{{playground.range.minDate}}"
+            max-date="{{playground.range.maxDate}}">
+            <Label>Mês de referência</Label>
+            <Helper>De novembro de 2025 a junho de 2026.</Helper>
+          </groupenterdate--ml-month-picker>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.range.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.range.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="min-date" value="{{playground.range.minDate}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="max-date" value="{{playground.range.maxDate}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-range">
+              <template>
+                <groupenterdate--ml-month-picker
+                  value="{{playground.range.value}}"
+                  locale="{{playground.range.locale}}"
+                  min-date="{{playground.range.minDate}}"
+                  max-date="{{playground.range.maxDate}}">
+                  <Label>Mês de referência</Label>
+                  <Helper>De novembro de 2025 a junho de 2026.</Helper>
+                </groupenterdate--ml-month-picker>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">With error</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Required field with an error set by the page.</p>
+        <demo id="demo-error">
+          <groupenterdate--ml-month-picker
+            value="{{playground.error.value}}"
+            locale="{{playground.error.locale}}"
+            required="{{playground.error.required}}"
+            error="{{playground.error.error}}">
+            <Label>Mensalidade</Label>
+          </groupenterdate--ml-month-picker>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.error.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.error.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="required" value="{{playground.error.required}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="error" value="{{playground.error.error}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-error">
+              <template>
+                <groupenterdate--ml-month-picker
+                  value="{{playground.error.value}}"
+                  locale="{{playground.error.locale}}"
+                  required="{{playground.error.required}}"
+                  error="{{playground.error.error}}">
+                  <Label>Mensalidade</Label>
+                </groupenterdate--ml-month-picker>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Disabled and loading</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">The panel never opens in these states.</p>
+        <demo id="demo-states">
+          <groupenterdate--ml-month-picker
+            value="{{playground.states.value}}"
+            locale="{{playground.states.locale}}"
+            disabled="{{playground.states.disabled}}"
+            readonly="{{playground.states.readonly}}"
+            loading="{{playground.states.loading}}">
+            <Label>Competência</Label>
+          </groupenterdate--ml-month-picker>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.states.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.states.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="disabled" value="{{playground.states.disabled}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="readonly" value="{{playground.states.readonly}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="loading" value="{{playground.states.loading}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-states">
+              <template>
+                <groupenterdate--ml-month-picker
+                  value="{{playground.states.value}}"
+                  locale="{{playground.states.locale}}"
+                  disabled="{{playground.states.disabled}}"
+                  readonly="{{playground.states.readonly}}"
+                  loading="{{playground.states.loading}}">
+                  <Label>Competência</Label>
+                </groupenterdate--ml-month-picker>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">View mode</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Month and year as plain text.</p>
+        <demo id="demo-viewmode">
+          <groupenterdate--ml-month-picker
+            value="{{playground.viewmode.value}}"
+            locale="{{playground.viewmode.locale}}"
+            is-editing="{{playground.viewmode.isEditing}}">
+            <Label>Competência</Label>
+          </groupenterdate--ml-month-picker>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.viewmode.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.viewmode.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="is-editing" value="{{playground.viewmode.isEditing}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-viewmode">
+              <template>
+                <groupenterdate--ml-month-picker
+                  value="{{playground.viewmode.value}}"
+                  locale="{{playground.viewmode.locale}}"
+                  is-editing="{{playground.viewmode.isEditing}}">
+                  <Label>Competência</Label>
+                </groupenterdate--ml-month-picker>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+    </section>
+  </div>
+</div>

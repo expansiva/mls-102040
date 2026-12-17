@@ -12,6 +12,8 @@ import '/_102040_/l2/molecules/groupentertext/ml-password-strength-input.js';
 import '/_102040_/l2/molecules/groupentertext/ml-phone-input.js';
 import '/_102040_/l2/molecules/groupentertext/ml-tag-input.js';
 import '/_102040_/l2/molecules/groupentertext/ml-enter-text.js';
+import '/_102040_/l2/molecules/groupentertext/ml-cnpj-input.js';
+import '/_102040_/l2/molecules/groupentertext/ml-email-input.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupentertext/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 
@@ -28,6 +30,8 @@ export class GroupEnterTextIndex extends StateLitElement {
   @state() private cardPhone: string = '';
   @state() private cardTag: string = '';
   @state() private cardEnter: string = '';
+  @state() private cardCnpj: string = '11222333000181';
+  @state() private cardEmail: string = '';
 
   // ===========================================================================
   // ── Render Hero ────────────────────────────────────────────────────────────
@@ -231,6 +235,47 @@ export class GroupEnterTextIndex extends StateLitElement {
                 <Label>Name</Label>
                 <Helper>Enter your full name</Helper>
               </groupentertext--ml-enter-text>
+            </div>
+          </div>
+          <!-- CNPJ Input -->
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="h-1 bg-cyan-500 rounded-t-2xl"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <p class="text-sm font-bold text-slate-900 dark:text-slate-50">CNPJ Input</p>
+                <code class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded">groupentertext--ml-cnpj-input</code>
+              </div>
+              <p class="text-xs text-slate-400 mb-5">Brazilian company tax id, numeric or alphanumeric</p>
+              <groupentertext--ml-cnpj-input
+                name="card-cnpj"
+                .value=${this.cardCnpj}
+                .isEditing=${true}
+                @change=${(e: CustomEvent) => { this.cardCnpj = e.detail.value; }}
+              >
+                <Label>CNPJ</Label>
+                <Helper>Stored without dots, slash or hyphen</Helper>
+              </groupentertext--ml-cnpj-input>
+            </div>
+          </div>
+          <!-- Email Input -->
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="h-1 bg-lime-500 rounded-t-2xl"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <p class="text-sm font-bold text-slate-900 dark:text-slate-50">Email Input</p>
+                <code class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded">groupentertext--ml-email-input</code>
+              </div>
+              <p class="text-xs text-slate-400 mb-5">Email entry with a typo hint for common domains</p>
+              <groupentertext--ml-email-input
+                name="card-email"
+                .value=${this.cardEmail}
+                placeholder="name@gmail.com"
+                .isEditing=${true}
+                @change=${(e: CustomEvent) => { this.cardEmail = e.detail.value; }}
+              >
+                <Label>Email</Label>
+                <Helper>Try typing name@gmial.com and leave the field</Helper>
+              </groupentertext--ml-email-input>
             </div>
           </div>
         </div>

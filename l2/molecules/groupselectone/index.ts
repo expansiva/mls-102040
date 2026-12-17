@@ -14,6 +14,7 @@ import '/_102040_/l2/molecules/groupselectone/ml-select-dropdown.js';
 import '/_102040_/l2/molecules/groupselectone/ml-select-one-autocomplete.js';
 import '/_102040_/l2/molecules/groupselectone/ml-select.js';
 import '/_102040_/l2/molecules/groupselectone/ml-table-single-select.js';
+import '/_102040_/l2/molecules/groupselectone/ml-status-select.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupselectone/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 
@@ -32,6 +33,7 @@ export class GroupSelectOneIndex extends StateLitElement {
   @state() private card10 = 'tokyo';
   @state() private card11 = 'eur';
   @state() private card12 = 'team';
+  @state() private card13 = 'pending';
 
   // ===========================================================================
   // HERO
@@ -398,6 +400,30 @@ export class GroupSelectOneIndex extends StateLitElement {
                 <Item value="enterprise">Enterprise</Item>
                 <Empty>No tiers available</Empty>
               </groupselectone--ml-table-single-select>
+            </div>
+          </div>
+          <!-- Status Select -->
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="h-1 bg-amber-500 rounded-t-2xl"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <p class="text-sm font-bold text-slate-900 dark:text-slate-50">Status Select</p>
+                <code class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded">groupselectone--ml-status-select</code>
+              </div>
+              <p class="text-xs text-slate-400 mb-5">Status chosen from colored pills painted by each item data-class</p>
+              <groupselectone--ml-status-select
+                name="card-status-select"
+                .value=${this.card13}
+                .isEditing=${true}
+                @change=${(e: CustomEvent) => { this.card13 = e.detail.value; }}
+              >
+                <Label>Order status</Label>
+                <Item value="draft" data-class="bg-[var(--status-neutral-bg,#f1f5f9)] text-[var(--status-neutral-text,#475569)]">Draft</Item>
+                <Item value="pending" data-class="bg-[var(--status-warning-bg,#fef3c7)] text-[var(--status-warning-text,#92400e)]">Awaiting approval</Item>
+                <Item value="approved" data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Approved</Item>
+                <Item value="delivered" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Delivered</Item>
+                <Item value="canceled" data-class="bg-[var(--status-error-bg,#fee2e2)] text-[var(--status-error-text,#991b1b)]">Canceled</Item>
+              </groupselectone--ml-status-select>
             </div>
           </div>
         </div>

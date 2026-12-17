@@ -1,0 +1,265 @@
+<div class="bg-white dark:bg-slate-900 min-h-screen">
+  <div class="mx-auto p-8 font-sans">
+    <header class="text-center mb-12">
+      <h1 class="text-3xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Masked Date Input</h1>
+      <span class="inline-block px-3 py-1 bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300 rounded-full text-sm font-medium">groupEnterDate</span>
+    </header>
+    <aura--molecules--playground--widget-playground-state-102020 state='{"playground":{"basic":{"value":null,"locale":"pt-BR"},"usLocale":{"value":"2026-04-17","locale":"en-US"},"germanLocale":{"value":"2026-04-17","locale":"de-DE"},"range":{"value":null,"locale":"pt-BR","minDate":"2026-01-01","maxDate":"2026-12-31"},"error":{"value":null,"locale":"pt-BR","required":true,"error":"Informe a data de emissão."},"states":{"value":"2025-12-24","locale":"pt-BR","disabled":false,"readonly":false,"loading":true},"viewmode":{"value":"1990-08-05","locale":"pt-BR","isEditing":false}}}'></aura--molecules--playground--widget-playground-state-102020>
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Basic (pt-BR)</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Type 8 digits: the slashes appear as each part is completed.</p>
+        <demo id="demo-basic">
+          <groupenterdate--ml-masked-date-input
+            value="{{playground.basic.value}}"
+            locale="{{playground.basic.locale}}"
+            name="birthDate">
+            <Label>Data de nascimento</Label>
+            <Helper>Somente números.</Helper>
+          </groupenterdate--ml-masked-date-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.basic.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.basic.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-basic">
+              <template>
+                <groupenterdate--ml-masked-date-input
+                  value="{{playground.basic.value}}"
+                  locale="{{playground.basic.locale}}"
+                  name="birthDate">
+                  <Label>Data de nascimento</Label>
+                  <Helper>Somente números.</Helper>
+                </groupenterdate--ml-masked-date-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">US order</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">The locale decides the order: month/day/year for en-US.</p>
+        <demo id="demo-usLocale">
+          <groupenterdate--ml-masked-date-input
+            value="{{playground.usLocale.value}}"
+            locale="{{playground.usLocale.locale}}">
+            <Label>Due date</Label>
+          </groupenterdate--ml-masked-date-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.usLocale.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.usLocale.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-usLocale">
+              <template>
+                <groupenterdate--ml-masked-date-input
+                  value="{{playground.usLocale.value}}"
+                  locale="{{playground.usLocale.locale}}">
+                  <Label>Due date</Label>
+                </groupenterdate--ml-masked-date-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Dotted separator</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">de-DE uses dd.mm.yyyy.</p>
+        <demo id="demo-germanLocale">
+          <groupenterdate--ml-masked-date-input
+            value="{{playground.germanLocale.value}}"
+            locale="{{playground.germanLocale.locale}}">
+            <Label>Datum</Label>
+          </groupenterdate--ml-masked-date-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.germanLocale.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.germanLocale.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-germanLocale">
+              <template>
+                <groupenterdate--ml-masked-date-input
+                  value="{{playground.germanLocale.value}}"
+                  locale="{{playground.germanLocale.locale}}">
+                  <Label>Datum</Label>
+                </groupenterdate--ml-masked-date-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Min and max</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Type a date before 2026: leaving the field shows the out-of-range hint and the value stays empty.</p>
+        <demo id="demo-range">
+          <groupenterdate--ml-masked-date-input
+            value="{{playground.range.value}}"
+            locale="{{playground.range.locale}}"
+            min-date="{{playground.range.minDate}}"
+            max-date="{{playground.range.maxDate}}">
+            <Label>Data do documento</Label>
+            <Helper>Somente datas de 2026.</Helper>
+          </groupenterdate--ml-masked-date-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.range.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.range.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="min-date" value="{{playground.range.minDate}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="max-date" value="{{playground.range.maxDate}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-range">
+              <template>
+                <groupenterdate--ml-masked-date-input
+                  value="{{playground.range.value}}"
+                  locale="{{playground.range.locale}}"
+                  min-date="{{playground.range.minDate}}"
+                  max-date="{{playground.range.maxDate}}">
+                  <Label>Data do documento</Label>
+                  <Helper>Somente datas de 2026.</Helper>
+                </groupenterdate--ml-masked-date-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">With error</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">An error set by the page wins over the hint and the helper.</p>
+        <demo id="demo-error">
+          <groupenterdate--ml-masked-date-input
+            value="{{playground.error.value}}"
+            locale="{{playground.error.locale}}"
+            required="{{playground.error.required}}"
+            error="{{playground.error.error}}">
+            <Label>Data de emissão</Label>
+          </groupenterdate--ml-masked-date-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.error.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.error.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="required" value="{{playground.error.required}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="error" value="{{playground.error.error}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-error">
+              <template>
+                <groupenterdate--ml-masked-date-input
+                  value="{{playground.error.value}}"
+                  locale="{{playground.error.locale}}"
+                  required="{{playground.error.required}}"
+                  error="{{playground.error.error}}">
+                  <Label>Data de emissão</Label>
+                </groupenterdate--ml-masked-date-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Disabled and loading</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Toggle the states.</p>
+        <demo id="demo-states">
+          <groupenterdate--ml-masked-date-input
+            value="{{playground.states.value}}"
+            locale="{{playground.states.locale}}"
+            disabled="{{playground.states.disabled}}"
+            readonly="{{playground.states.readonly}}"
+            loading="{{playground.states.loading}}">
+            <Label>Data</Label>
+          </groupenterdate--ml-masked-date-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.states.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.states.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="disabled" value="{{playground.states.disabled}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="readonly" value="{{playground.states.readonly}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="loading" value="{{playground.states.loading}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-states">
+              <template>
+                <groupenterdate--ml-masked-date-input
+                  value="{{playground.states.value}}"
+                  locale="{{playground.states.locale}}"
+                  disabled="{{playground.states.disabled}}"
+                  readonly="{{playground.states.readonly}}"
+                  loading="{{playground.states.loading}}">
+                  <Label>Data</Label>
+                </groupenterdate--ml-masked-date-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">View mode</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Formatted text for the locale.</p>
+        <demo id="demo-viewmode">
+          <groupenterdate--ml-masked-date-input
+            value="{{playground.viewmode.value}}"
+            locale="{{playground.viewmode.locale}}"
+            is-editing="{{playground.viewmode.isEditing}}">
+            <Label>Data de nascimento</Label>
+          </groupenterdate--ml-masked-date-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.viewmode.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.viewmode.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="is-editing" value="{{playground.viewmode.isEditing}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-viewmode">
+              <template>
+                <groupenterdate--ml-masked-date-input
+                  value="{{playground.viewmode.value}}"
+                  locale="{{playground.viewmode.locale}}"
+                  is-editing="{{playground.viewmode.isEditing}}">
+                  <Label>Data de nascimento</Label>
+                </groupenterdate--ml-masked-date-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+    </section>
+  </div>
+</div>

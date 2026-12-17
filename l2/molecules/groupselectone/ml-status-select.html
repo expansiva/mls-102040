@@ -1,0 +1,318 @@
+<div class="bg-white dark:bg-slate-900 min-h-screen">
+  <div class="mx-auto p-8 font-sans">
+    <header class="text-center mb-12">
+      <h1 class="text-3xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Status Select</h1>
+      <span class="inline-block px-3 py-1 bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300 rounded-full text-sm font-medium">groupSelectOne</span>
+    </header>
+    <aura--molecules--playground--widget-playground-state-102020 state='{"playground":{"basic":{"value":"pending"},"empty":{"value":null,"placeholder":"Escolha o status","required":true},"transitions":{"value":"approved"},"grouped":{"value":"paid","searchable":true},"error":{"value":"canceled","error":"Pedidos faturados não podem ser cancelados."},"states":{"value":"delivered","disabled":false,"readonly":false,"loading":true},"viewmode":{"value":"delivered","isEditing":false}}}'></aura--molecules--playground--widget-playground-state-102020>
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Order status</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Each status is a pill painted by the item data-class.</p>
+        <demo id="demo-basic">
+          <groupselectone--ml-status-select
+            value="{{playground.basic.value}}"
+            name="orderStatus">
+            <Label>Status do pedido</Label>
+            <Item value="draft" data-class="bg-[var(--status-neutral-bg,#f1f5f9)] text-[var(--status-neutral-text,#475569)]">Rascunho</Item>
+            <Item value="pending" data-class="bg-[var(--status-warning-bg,#fef3c7)] text-[var(--status-warning-text,#92400e)]">Aguardando aprovação</Item>
+            <Item value="approved" data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Aprovado</Item>
+            <Item value="delivered" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Entregue</Item>
+            <Item value="canceled" data-class="bg-[var(--status-error-bg,#fee2e2)] text-[var(--status-error-text,#991b1b)]">Cancelado</Item>
+          </groupselectone--ml-status-select>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.basic.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-basic">
+              <template>
+                <groupselectone--ml-status-select
+                  value="{{playground.basic.value}}"
+                  name="orderStatus">
+                  <Label>Status do pedido</Label>
+                  <Item value="draft" data-class="bg-[var(--status-neutral-bg,#f1f5f9)] text-[var(--status-neutral-text,#475569)]">Rascunho</Item>
+                  <Item value="pending" data-class="bg-[var(--status-warning-bg,#fef3c7)] text-[var(--status-warning-text,#92400e)]">Aguardando aprovação</Item>
+                  <Item value="approved" data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Aprovado</Item>
+                  <Item value="delivered" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Entregue</Item>
+                  <Item value="canceled" data-class="bg-[var(--status-error-bg,#fee2e2)] text-[var(--status-error-text,#991b1b)]">Cancelado</Item>
+                </groupselectone--ml-status-select>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Empty with placeholder</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Required, nothing chosen yet.</p>
+        <demo id="demo-empty">
+          <groupselectone--ml-status-select
+            value="{{playground.empty.value}}"
+            placeholder="{{playground.empty.placeholder}}"
+            required="{{playground.empty.required}}">
+            <Label>Status</Label>
+            <Helper>Define em que etapa o pedido está.</Helper>
+            <Item value="draft" data-class="bg-[var(--status-neutral-bg,#f1f5f9)] text-[var(--status-neutral-text,#475569)]">Rascunho</Item>
+            <Item value="pending" data-class="bg-[var(--status-warning-bg,#fef3c7)] text-[var(--status-warning-text,#92400e)]">Aguardando aprovação</Item>
+            <Item value="approved" data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Aprovado</Item>
+            <Item value="delivered" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Entregue</Item>
+            <Item value="canceled" data-class="bg-[var(--status-error-bg,#fee2e2)] text-[var(--status-error-text,#991b1b)]">Cancelado</Item>
+          </groupselectone--ml-status-select>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.empty.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="placeholder" value="{{playground.empty.placeholder}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="required" value="{{playground.empty.required}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-empty">
+              <template>
+                <groupselectone--ml-status-select
+                  value="{{playground.empty.value}}"
+                  placeholder="{{playground.empty.placeholder}}"
+                  required="{{playground.empty.required}}">
+                  <Label>Status</Label>
+                  <Helper>Define em que etapa o pedido está.</Helper>
+                  <Item value="draft" data-class="bg-[var(--status-neutral-bg,#f1f5f9)] text-[var(--status-neutral-text,#475569)]">Rascunho</Item>
+                  <Item value="pending" data-class="bg-[var(--status-warning-bg,#fef3c7)] text-[var(--status-warning-text,#92400e)]">Aguardando aprovação</Item>
+                  <Item value="approved" data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Aprovado</Item>
+                  <Item value="delivered" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Entregue</Item>
+                  <Item value="canceled" data-class="bg-[var(--status-error-bg,#fee2e2)] text-[var(--status-error-text,#991b1b)]">Cancelado</Item>
+                </groupselectone--ml-status-select>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Allowed transitions</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">The page disables statuses that cannot follow the current one.</p>
+        <demo id="demo-transitions">
+          <groupselectone--ml-status-select
+            value="{{playground.transitions.value}}">
+            <Label>Ticket status</Label>
+            <Item value="open" disabled data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Open</Item>
+            <Item value="approved" data-class="bg-[var(--status-warning-bg,#fef3c7)] text-[var(--status-warning-text,#92400e)]">In progress</Item>
+            <Item value="resolved" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Resolved</Item>
+            <Item value="closed">Closed</Item>
+          </groupselectone--ml-status-select>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.transitions.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-transitions">
+              <template>
+                <groupselectone--ml-status-select
+                  value="{{playground.transitions.value}}">
+                  <Label>Ticket status</Label>
+                  <Item value="open" disabled data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Open</Item>
+                  <Item value="approved" data-class="bg-[var(--status-warning-bg,#fef3c7)] text-[var(--status-warning-text,#92400e)]">In progress</Item>
+                  <Item value="resolved" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Resolved</Item>
+                  <Item value="closed">Closed</Item>
+                </groupselectone--ml-status-select>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Grouped and searchable</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Group headings and a search field for longer lists.</p>
+        <demo id="demo-grouped">
+          <groupselectone--ml-status-select
+            value="{{playground.grouped.value}}"
+            searchable="{{playground.grouped.searchable}}">
+            <Label>Situação da fatura</Label>
+            <Group label="Em aberto">
+            <Item value="issued" data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Emitida</Item>
+            <Item value="overdue" data-class="bg-[var(--status-error-bg,#fee2e2)] text-[var(--status-error-text,#991b1b)]">Vencida</Item>
+            </Group>
+            <Group label="Encerradas">
+            <Item value="paid" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Paga</Item>
+            <Item value="voided">Cancelada</Item>
+            </Group>
+            <Empty>Nenhuma situação encontrada</Empty>
+          </groupselectone--ml-status-select>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.grouped.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="searchable" value="{{playground.grouped.searchable}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-grouped">
+              <template>
+                <groupselectone--ml-status-select
+                  value="{{playground.grouped.value}}"
+                  searchable="{{playground.grouped.searchable}}">
+                  <Label>Situação da fatura</Label>
+                  <Group label="Em aberto">
+                  <Item value="issued" data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Emitida</Item>
+                  <Item value="overdue" data-class="bg-[var(--status-error-bg,#fee2e2)] text-[var(--status-error-text,#991b1b)]">Vencida</Item>
+                  </Group>
+                  <Group label="Encerradas">
+                  <Item value="paid" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Paga</Item>
+                  <Item value="voided">Cancelada</Item>
+                  </Group>
+                  <Empty>Nenhuma situação encontrada</Empty>
+                </groupselectone--ml-status-select>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">With error</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Error set by the page.</p>
+        <demo id="demo-error">
+          <groupselectone--ml-status-select
+            value="{{playground.error.value}}"
+            error="{{playground.error.error}}">
+            <Label>Status do pedido</Label>
+            <Item value="draft" data-class="bg-[var(--status-neutral-bg,#f1f5f9)] text-[var(--status-neutral-text,#475569)]">Rascunho</Item>
+            <Item value="pending" data-class="bg-[var(--status-warning-bg,#fef3c7)] text-[var(--status-warning-text,#92400e)]">Aguardando aprovação</Item>
+            <Item value="approved" data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Aprovado</Item>
+            <Item value="delivered" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Entregue</Item>
+            <Item value="canceled" data-class="bg-[var(--status-error-bg,#fee2e2)] text-[var(--status-error-text,#991b1b)]">Cancelado</Item>
+          </groupselectone--ml-status-select>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.error.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="error" value="{{playground.error.error}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-error">
+              <template>
+                <groupselectone--ml-status-select
+                  value="{{playground.error.value}}"
+                  error="{{playground.error.error}}">
+                  <Label>Status do pedido</Label>
+                  <Item value="draft" data-class="bg-[var(--status-neutral-bg,#f1f5f9)] text-[var(--status-neutral-text,#475569)]">Rascunho</Item>
+                  <Item value="pending" data-class="bg-[var(--status-warning-bg,#fef3c7)] text-[var(--status-warning-text,#92400e)]">Aguardando aprovação</Item>
+                  <Item value="approved" data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Aprovado</Item>
+                  <Item value="delivered" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Entregue</Item>
+                  <Item value="canceled" data-class="bg-[var(--status-error-bg,#fee2e2)] text-[var(--status-error-text,#991b1b)]">Cancelado</Item>
+                </groupselectone--ml-status-select>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Disabled, read-only and loading</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">The list never opens in these states.</p>
+        <demo id="demo-states">
+          <groupselectone--ml-status-select
+            value="{{playground.states.value}}"
+            disabled="{{playground.states.disabled}}"
+            readonly="{{playground.states.readonly}}"
+            loading="{{playground.states.loading}}">
+            <Label>Status</Label>
+            <Item value="draft" data-class="bg-[var(--status-neutral-bg,#f1f5f9)] text-[var(--status-neutral-text,#475569)]">Rascunho</Item>
+            <Item value="pending" data-class="bg-[var(--status-warning-bg,#fef3c7)] text-[var(--status-warning-text,#92400e)]">Aguardando aprovação</Item>
+            <Item value="approved" data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Aprovado</Item>
+            <Item value="delivered" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Entregue</Item>
+            <Item value="canceled" data-class="bg-[var(--status-error-bg,#fee2e2)] text-[var(--status-error-text,#991b1b)]">Cancelado</Item>
+          </groupselectone--ml-status-select>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.states.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="disabled" value="{{playground.states.disabled}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="readonly" value="{{playground.states.readonly}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="loading" value="{{playground.states.loading}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-states">
+              <template>
+                <groupselectone--ml-status-select
+                  value="{{playground.states.value}}"
+                  disabled="{{playground.states.disabled}}"
+                  readonly="{{playground.states.readonly}}"
+                  loading="{{playground.states.loading}}">
+                  <Label>Status</Label>
+                  <Item value="draft" data-class="bg-[var(--status-neutral-bg,#f1f5f9)] text-[var(--status-neutral-text,#475569)]">Rascunho</Item>
+                  <Item value="pending" data-class="bg-[var(--status-warning-bg,#fef3c7)] text-[var(--status-warning-text,#92400e)]">Aguardando aprovação</Item>
+                  <Item value="approved" data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Aprovado</Item>
+                  <Item value="delivered" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Entregue</Item>
+                  <Item value="canceled" data-class="bg-[var(--status-error-bg,#fee2e2)] text-[var(--status-error-text,#991b1b)]">Cancelado</Item>
+                </groupselectone--ml-status-select>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">View mode</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Only the chosen pill.</p>
+        <demo id="demo-viewmode">
+          <groupselectone--ml-status-select
+            value="{{playground.viewmode.value}}"
+            is-editing="{{playground.viewmode.isEditing}}">
+            <Label>Status do pedido</Label>
+            <Item value="draft" data-class="bg-[var(--status-neutral-bg,#f1f5f9)] text-[var(--status-neutral-text,#475569)]">Rascunho</Item>
+            <Item value="pending" data-class="bg-[var(--status-warning-bg,#fef3c7)] text-[var(--status-warning-text,#92400e)]">Aguardando aprovação</Item>
+            <Item value="approved" data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Aprovado</Item>
+            <Item value="delivered" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Entregue</Item>
+            <Item value="canceled" data-class="bg-[var(--status-error-bg,#fee2e2)] text-[var(--status-error-text,#991b1b)]">Cancelado</Item>
+          </groupselectone--ml-status-select>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.viewmode.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="is-editing" value="{{playground.viewmode.isEditing}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-viewmode">
+              <template>
+                <groupselectone--ml-status-select
+                  value="{{playground.viewmode.value}}"
+                  is-editing="{{playground.viewmode.isEditing}}">
+                  <Label>Status do pedido</Label>
+                  <Item value="draft" data-class="bg-[var(--status-neutral-bg,#f1f5f9)] text-[var(--status-neutral-text,#475569)]">Rascunho</Item>
+                  <Item value="pending" data-class="bg-[var(--status-warning-bg,#fef3c7)] text-[var(--status-warning-text,#92400e)]">Aguardando aprovação</Item>
+                  <Item value="approved" data-class="bg-[var(--status-info-bg,#dbeafe)] text-[var(--status-info-text,#1e40af)]">Aprovado</Item>
+                  <Item value="delivered" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Entregue</Item>
+                  <Item value="canceled" data-class="bg-[var(--status-error-bg,#fee2e2)] text-[var(--status-error-text,#991b1b)]">Cancelado</Item>
+                </groupselectone--ml-status-select>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+    </section>
+  </div>
+</div>

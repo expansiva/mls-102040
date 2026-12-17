@@ -1,0 +1,268 @@
+<div class="bg-white dark:bg-slate-900 min-h-screen">
+  <div class="mx-auto p-8 font-sans">
+    <header class="text-center mb-12">
+      <h1 class="text-3xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Percent Input</h1>
+      <span class="inline-block px-3 py-1 bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300 rounded-full text-sm font-medium">groupEnterNumber</span>
+    </header>
+    <aura--molecules--playground--widget-playground-state-102020 state='{"playground":{"basic":{"value":15,"locale":"pt-BR"},"decimals":{"value":2.75,"decimals":2,"min":0,"max":30,"step":0.25,"locale":"pt-BR"},"growth":{"value":135,"locale":"en-US"},"customSuffix":{"value":12,"locale":"pt-BR"},"error":{"value":null,"required":true,"error":"Informe a alíquota."},"states":{"value":50,"disabled":false,"readonly":true,"loading":false},"viewmode":{"value":7.5,"decimals":1,"locale":"pt-BR","isEditing":false}}}'></aura--molecules--playground--widget-playground-state-102020>
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Basic</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Type a number; the bar shows its share of 0–100. Arrow keys step it.</p>
+        <demo id="demo-basic">
+          <groupenternumber--ml-percent-input
+            value="{{playground.basic.value}}"
+            locale="{{playground.basic.locale}}"
+            name="discount">
+            <Label>Desconto</Label>
+          </groupenternumber--ml-percent-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-number-102020 label="value" value="{{playground.basic.value}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.basic.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-basic">
+              <template>
+                <groupenternumber--ml-percent-input
+                  value="{{playground.basic.value}}"
+                  locale="{{playground.basic.locale}}"
+                  name="discount">
+                  <Label>Desconto</Label>
+                </groupenternumber--ml-percent-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Decimals and bounds</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Two decimals, clamped to 0–30 on blur.</p>
+        <demo id="demo-decimals">
+          <groupenternumber--ml-percent-input
+            value="{{playground.decimals.value}}"
+            decimals="{{playground.decimals.decimals}}"
+            min="{{playground.decimals.min}}"
+            max="{{playground.decimals.max}}"
+            step="{{playground.decimals.step}}"
+            locale="{{playground.decimals.locale}}">
+            <Label>Comissão</Label>
+            <Helper>Entre 0% e 30%.</Helper>
+          </groupenternumber--ml-percent-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-number-102020 label="value" value="{{playground.decimals.value}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-number-102020 label="decimals" value="{{playground.decimals.decimals}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-number-102020 label="min" value="{{playground.decimals.min}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-number-102020 label="max" value="{{playground.decimals.max}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-number-102020 label="step" value="{{playground.decimals.step}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.decimals.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-decimals">
+              <template>
+                <groupenternumber--ml-percent-input
+                  value="{{playground.decimals.value}}"
+                  decimals="{{playground.decimals.decimals}}"
+                  min="{{playground.decimals.min}}"
+                  max="{{playground.decimals.max}}"
+                  step="{{playground.decimals.step}}"
+                  locale="{{playground.decimals.locale}}">
+                  <Label>Comissão</Label>
+                  <Helper>Entre 0% e 30%.</Helper>
+                </groupenternumber--ml-percent-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Above 100</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Without a max, values above 100 are accepted and the bar stays full.</p>
+        <demo id="demo-growth">
+          <groupenternumber--ml-percent-input
+            value="{{playground.growth.value}}"
+            locale="{{playground.growth.locale}}">
+            <Label>Growth vs. last year</Label>
+          </groupenternumber--ml-percent-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-number-102020 label="value" value="{{playground.growth.value}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.growth.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-growth">
+              <template>
+                <groupenternumber--ml-percent-input
+                  value="{{playground.growth.value}}"
+                  locale="{{playground.growth.locale}}">
+                  <Label>Growth vs. last year</Label>
+                </groupenternumber--ml-percent-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Custom suffix</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">A Suffix slot replaces the percent sign.</p>
+        <demo id="demo-customSuffix">
+          <groupenternumber--ml-percent-input
+            value="{{playground.customSuffix.value}}"
+            locale="{{playground.customSuffix.locale}}">
+            <Label>Juros</Label>
+            <Suffix>% a.m.</Suffix>
+          </groupenternumber--ml-percent-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-number-102020 label="value" value="{{playground.customSuffix.value}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.customSuffix.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-customSuffix">
+              <template>
+                <groupenternumber--ml-percent-input
+                  value="{{playground.customSuffix.value}}"
+                  locale="{{playground.customSuffix.locale}}">
+                  <Label>Juros</Label>
+                  <Suffix>% a.m.</Suffix>
+                </groupenternumber--ml-percent-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">With error</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Error set by the page.</p>
+        <demo id="demo-error">
+          <groupenternumber--ml-percent-input
+            value="{{playground.error.value}}"
+            required="{{playground.error.required}}"
+            error="{{playground.error.error}}">
+            <Label>Alíquota de ISS</Label>
+          </groupenternumber--ml-percent-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.error.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="required" value="{{playground.error.required}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="error" value="{{playground.error.error}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-error">
+              <template>
+                <groupenternumber--ml-percent-input
+                  value="{{playground.error.value}}"
+                  required="{{playground.error.required}}"
+                  error="{{playground.error.error}}">
+                  <Label>Alíquota de ISS</Label>
+                </groupenternumber--ml-percent-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Disabled, read-only and loading</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Toggle the states.</p>
+        <demo id="demo-states">
+          <groupenternumber--ml-percent-input
+            value="{{playground.states.value}}"
+            disabled="{{playground.states.disabled}}"
+            readonly="{{playground.states.readonly}}"
+            loading="{{playground.states.loading}}">
+            <Label>Progresso</Label>
+          </groupenternumber--ml-percent-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-number-102020 label="value" value="{{playground.states.value}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="disabled" value="{{playground.states.disabled}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="readonly" value="{{playground.states.readonly}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="loading" value="{{playground.states.loading}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-states">
+              <template>
+                <groupenternumber--ml-percent-input
+                  value="{{playground.states.value}}"
+                  disabled="{{playground.states.disabled}}"
+                  readonly="{{playground.states.readonly}}"
+                  loading="{{playground.states.loading}}">
+                  <Label>Progresso</Label>
+                </groupenternumber--ml-percent-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">View mode</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Formatted number followed by the percent sign.</p>
+        <demo id="demo-viewmode">
+          <groupenternumber--ml-percent-input
+            value="{{playground.viewmode.value}}"
+            decimals="{{playground.viewmode.decimals}}"
+            locale="{{playground.viewmode.locale}}"
+            is-editing="{{playground.viewmode.isEditing}}">
+            <Label>Desconto</Label>
+          </groupenternumber--ml-percent-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-number-102020 label="value" value="{{playground.viewmode.value}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-number-102020 label="decimals" value="{{playground.viewmode.decimals}}"></aura--molecules--playground--widget-playground-state-number-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="locale" value="{{playground.viewmode.locale}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="is-editing" value="{{playground.viewmode.isEditing}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-viewmode">
+              <template>
+                <groupenternumber--ml-percent-input
+                  value="{{playground.viewmode.value}}"
+                  decimals="{{playground.viewmode.decimals}}"
+                  locale="{{playground.viewmode.locale}}"
+                  is-editing="{{playground.viewmode.isEditing}}">
+                  <Label>Desconto</Label>
+                </groupenternumber--ml-percent-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+    </section>
+  </div>
+</div>

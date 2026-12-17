@@ -1,0 +1,243 @@
+<div class="bg-white dark:bg-slate-900 min-h-screen">
+  <div class="mx-auto p-8 font-sans">
+    <header class="text-center mb-12">
+      <h1 class="text-3xl font-semibold text-slate-800 dark:text-slate-100 mb-2">CNPJ Input</h1>
+      <span class="inline-block px-3 py-1 bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300 rounded-full text-sm font-medium">groupEnterText</span>
+    </header>
+    <aura--molecules--playground--widget-playground-state-102020 state='{"playground":{"basic":{"value":""},"filled":{"value":"11222333000181"},"alphanumeric":{"value":"12ABC34501DE35"},"error":{"value":"11222333000100","error":"Invalid CNPJ: check digits do not match."},"affix":{"value":""},"states":{"value":"11222333000181","disabled":false,"loading":true,"readonly":false},"viewmode":{"value":"11222333000181","isEditing":false}}}'></aura--molecules--playground--widget-playground-state-102020>
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Basic</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Empty required field: type digits and the mask is applied as you go.</p>
+        <demo id="demo-basic">
+          <groupentertext--ml-cnpj-input
+            value="{{playground.basic.value}}"
+            name="cnpj"
+            required="true">
+            <Label>CNPJ</Label>
+          </groupentertext--ml-cnpj-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.basic.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-basic">
+              <template>
+                <groupentertext--ml-cnpj-input
+                  value="{{playground.basic.value}}"
+                  name="cnpj"
+                  required="true">
+                  <Label>CNPJ</Label>
+                </groupentertext--ml-cnpj-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Numeric CNPJ</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">A stored bare value is shown formatted.</p>
+        <demo id="demo-filled">
+          <groupentertext--ml-cnpj-input
+            value="{{playground.filled.value}}">
+            <Label>Supplier CNPJ</Label>
+            <Helper>Value is stored without dots, slash or hyphen.</Helper>
+          </groupentertext--ml-cnpj-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.filled.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-filled">
+              <template>
+                <groupentertext--ml-cnpj-input
+                  value="{{playground.filled.value}}">
+                  <Label>Supplier CNPJ</Label>
+                  <Helper>Value is stored without dots, slash or hyphen.</Helper>
+                </groupentertext--ml-cnpj-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Alphanumeric CNPJ</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Letters are accepted in the first twelve positions and uppercased.</p>
+        <demo id="demo-alphanumeric">
+          <groupentertext--ml-cnpj-input
+            value="{{playground.alphanumeric.value}}">
+            <Label>CNPJ (new format)</Label>
+            <Helper>Format valid from July 2026 on.</Helper>
+          </groupentertext--ml-cnpj-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.alphanumeric.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-alphanumeric">
+              <template>
+                <groupentertext--ml-cnpj-input
+                  value="{{playground.alphanumeric.value}}">
+                  <Label>CNPJ (new format)</Label>
+                  <Helper>Format valid from July 2026 on.</Helper>
+                </groupentertext--ml-cnpj-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">With error</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">The page decides validity and sets the error message.</p>
+        <demo id="demo-error">
+          <groupentertext--ml-cnpj-input
+            value="{{playground.error.value}}"
+            error="{{playground.error.error}}">
+            <Label>CNPJ</Label>
+            <Helper>This helper is hidden while there is an error.</Helper>
+          </groupentertext--ml-cnpj-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.error.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="error" value="{{playground.error.error}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-error">
+              <template>
+                <groupentertext--ml-cnpj-input
+                  value="{{playground.error.value}}"
+                  error="{{playground.error.error}}">
+                  <Label>CNPJ</Label>
+                  <Helper>This helper is hidden while there is an error.</Helper>
+                </groupentertext--ml-cnpj-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Prefix and suffix</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Slots around the field, for an icon or a lookup action.</p>
+        <demo id="demo-affix">
+          <groupentertext--ml-cnpj-input
+            value="{{playground.affix.value}}">
+            <Label>Company</Label>
+            <Prefix>🏢</Prefix>
+            <Suffix>Lookup</Suffix>
+          </groupentertext--ml-cnpj-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.affix.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-affix">
+              <template>
+                <groupentertext--ml-cnpj-input
+                  value="{{playground.affix.value}}">
+                  <Label>Company</Label>
+                  <Prefix>🏢</Prefix>
+                  <Suffix>Lookup</Suffix>
+                </groupentertext--ml-cnpj-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Disabled and loading</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Toggle the states to see the field block input.</p>
+        <demo id="demo-states">
+          <groupentertext--ml-cnpj-input
+            value="{{playground.states.value}}"
+            disabled="{{playground.states.disabled}}"
+            loading="{{playground.states.loading}}"
+            readonly="{{playground.states.readonly}}">
+            <Label>CNPJ</Label>
+          </groupentertext--ml-cnpj-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.states.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="disabled" value="{{playground.states.disabled}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="loading" value="{{playground.states.loading}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="readonly" value="{{playground.states.readonly}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-states">
+              <template>
+                <groupentertext--ml-cnpj-input
+                  value="{{playground.states.value}}"
+                  disabled="{{playground.states.disabled}}"
+                  loading="{{playground.states.loading}}"
+                  readonly="{{playground.states.readonly}}">
+                  <Label>CNPJ</Label>
+                </groupentertext--ml-cnpj-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">View mode</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Read-only presentation: formatted text, or an em dash when empty.</p>
+        <demo id="demo-viewmode">
+          <groupentertext--ml-cnpj-input
+            value="{{playground.viewmode.value}}"
+            is-editing="{{playground.viewmode.isEditing}}">
+            <Label>CNPJ</Label>
+          </groupentertext--ml-cnpj-input>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.viewmode.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="is-editing" value="{{playground.viewmode.isEditing}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-viewmode">
+              <template>
+                <groupentertext--ml-cnpj-input
+                  value="{{playground.viewmode.value}}"
+                  is-editing="{{playground.viewmode.isEditing}}">
+                  <Label>CNPJ</Label>
+                </groupentertext--ml-cnpj-input>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+    </section>
+  </div>
+</div>

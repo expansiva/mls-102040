@@ -6,6 +6,8 @@ import '/_102040_/l2/molecules/groupenterdate/ml-compact-calendar.js';
 import '/_102040_/l2/molecules/groupenterdate/ml-date-picker.js';
 import '/_102040_/l2/molecules/groupenterdate/ml-date-shortcut-picker.js';
 import '/_102040_/l2/molecules/groupenterdate/ml-inline-calendar.js';
+import '/_102040_/l2/molecules/groupenterdate/ml-masked-date-input.js';
+import '/_102040_/l2/molecules/groupenterdate/ml-month-picker.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupenterdate/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 
@@ -16,6 +18,8 @@ export class GroupEnterDateIndex extends StateLitElement {
   @state() private cardDatePicker: string | null = '2026-10-15';
   @state() private cardDateShortcutPicker: string | null = null;
   @state() private cardInlineCalendar: string | null = '2026-03-01';
+  @state() private cardMaskedDate: string | null = '1990-08-05';
+  @state() private cardMonthPicker: string | null = '2026-04-01';
 
   // ===========================================================================
   // HERO
@@ -159,6 +163,48 @@ export class GroupEnterDateIndex extends StateLitElement {
                 <Label>Team availability</Label>
                 <Helper>Select a day to see the staffing roster.</Helper>
               </groupenterdate--ml-inline-calendar>
+            </div>
+          </div>
+          <!-- Masked Date Input -->
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="h-1 bg-sky-500 rounded-t-2xl"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <p class="text-sm font-bold text-slate-900 dark:text-slate-50">Masked Date Input</p>
+                <code class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded">groupenterdate--ml-masked-date-input</code>
+              </div>
+              <p class="text-xs text-slate-400 mb-5">Typed date with a mask that follows the locale</p>
+              <groupenterdate--ml-masked-date-input
+                name="card-masked-date"
+                .value=${this.cardMaskedDate}
+                locale="pt-BR"
+                .isEditing=${true}
+                @change=${(e: CustomEvent) => { this.cardMaskedDate = e.detail.value; }}
+              >
+                <Label>Birth date</Label>
+                <Helper>Digits only; the slashes are added for you</Helper>
+              </groupenterdate--ml-masked-date-input>
+            </div>
+          </div>
+          <!-- Month Picker -->
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="h-1 bg-indigo-500 rounded-t-2xl"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <p class="text-sm font-bold text-slate-900 dark:text-slate-50">Month Picker</p>
+                <code class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded">groupenterdate--ml-month-picker</code>
+              </div>
+              <p class="text-xs text-slate-400 mb-5">Month and year only, stored as the first day of the month</p>
+              <groupenterdate--ml-month-picker
+                name="card-month-picker"
+                .value=${this.cardMonthPicker}
+                locale="en-US"
+                .isEditing=${true}
+                @change=${(e: CustomEvent) => { this.cardMonthPicker = e.detail.value; }}
+              >
+                <Label>Billing period</Label>
+                <Helper>Invoices of this month are included</Helper>
+              </groupenterdate--ml-month-picker>
             </div>
           </div>
         </div>

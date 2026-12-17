@@ -6,6 +6,8 @@ import { StateLitElement } from '/_102029_/l2/stateLitElement.js';
 import '/_102040_/l2/molecules/groupenternumber/ml-number-input.js';
 import '/_102040_/l2/molecules/groupenternumber/ml-number-stepper.js';
 import '/_102040_/l2/molecules/groupenternumber/ml-floating-number-input.js';
+import '/_102040_/l2/molecules/groupenternumber/ml-unit-number-input.js';
+import '/_102040_/l2/molecules/groupenternumber/ml-percent-input.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupenternumber/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 
@@ -15,6 +17,8 @@ export class GroupEnterNumberIndex extends StateLitElement {
   @state() private cardNumberInput: number = 42;
   @state() private cardNumberStepper: number = 5;
   @state() private cardFloatingNumberInput: number = 3.14;
+  @state() private cardUnitNumberInput: number | null = 48230;
+  @state() private cardPercentInput: number | null = 15;
 
   // =========================================================================== HERO
   private renderHero(): TemplateResult {
@@ -105,6 +109,54 @@ export class GroupEnterNumberIndex extends StateLitElement {
                 <Helper>Enter weight in kilograms</Helper>
                 <Suffix>kg</Suffix>
               </groupenternumber--ml-floating-number-input>
+            </div>
+          </div>
+          <!-- Unit Number Input -->
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="h-1 bg-amber-500 rounded-t-2xl"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <p class="text-sm font-bold text-slate-900 dark:text-slate-50">Unit Number Input</p>
+                <code class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded">groupenternumber--ml-unit-number-input</code>
+              </div>
+              <p class="text-xs text-slate-400 mb-5">Quantity with its unit as an attached block</p>
+              <groupenternumber--ml-unit-number-input
+                name="card-unit-number-input"
+                .value=${this.cardUnitNumberInput}
+                .step=${100}
+                .min=${0}
+                locale="pt-BR"
+                .isEditing=${true}
+                @change=${(e: CustomEvent) => { this.cardUnitNumberInput = e.detail.value; }}
+              >
+                <Label>Odometer</Label>
+                <Helper>Arrow keys step by 100, Shift by 1000</Helper>
+                <Suffix>km</Suffix>
+              </groupenternumber--ml-unit-number-input>
+            </div>
+          </div>
+          <!-- Percent Input -->
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="h-1 bg-sky-500 rounded-t-2xl"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <p class="text-sm font-bold text-slate-900 dark:text-slate-50">Percent Input</p>
+                <code class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded">groupenternumber--ml-percent-input</code>
+              </div>
+              <p class="text-xs text-slate-400 mb-5">Percentage points with a bar showing the share</p>
+              <groupenternumber--ml-percent-input
+                name="card-percent-input"
+                .value=${this.cardPercentInput}
+                .decimals=${1}
+                .min=${0}
+                .max=${100}
+                locale="en-US"
+                .isEditing=${true}
+                @change=${(e: CustomEvent) => { this.cardPercentInput = e.detail.value; }}
+              >
+                <Label>Discount</Label>
+                <Helper>Between 0% and 100%</Helper>
+              </groupenternumber--ml-percent-input>
             </div>
           </div>
         </div>
