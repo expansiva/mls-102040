@@ -1,0 +1,163 @@
+/// <mls fileReference="_102040_/l2/molecules/groupselectfileforupload/ml-camera-capture.less" enhancement="_102020_/l2/enhancementStyleAura"/>
+
+groupselectfileforupload--ml-camera-capture {
+  display: block;
+
+  .ml-label {
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+    font-weight: var(--font-weight-bold, 500);
+    color: var(--text-strong, #1c1b1f);
+  }
+
+  .ml-helper {
+    color: var(--text-muted, #49454f);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-error-text {
+    color: var(--status-error-text, #ef4444);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-disabled {
+    opacity: var(--ml-disabled-opacity, 0.5);
+    cursor: not-allowed;
+  }
+
+  .ml-spinner {
+    border-color: var(--border-default, #e2e8f0);
+    border-top-color: var(--text-strong, #1c1b1f);
+  }
+
+  .ml-camera-trigger {
+    background-color: var(--surface-bg, #ffffff);
+    border-style: dashed;
+    border-color: var(--border-default, #e2e8f0);
+    color: var(--text-strong, #1c1b1f);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+    transition: background-color var(--transition-fast, 200ms ease), border-color var(--transition-fast, 200ms ease);
+
+    &:hover {
+      background-color: var(--surface-alt-bg, #f5f5f5);
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: var(--ml-outline-focus, #3b82f6);
+      box-shadow: 0 0 0 var(--ml-focus-ring-width, 2px) var(--focus-ring, rgba(59, 130, 246, 0.4));
+    }
+  }
+
+  .ml-camera-trigger-dragging {
+    background-color: var(--ml-primary-container, rgba(59, 130, 246, 0.1));
+    border-color: var(--selected-border, #3b82f6);
+  }
+
+  .ml-camera-trigger-error {
+    border-color: var(--ml-outline-error, #ef4444) !important;
+  }
+
+  .ml-camera-link {
+    color: var(--link-text, #2563eb);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+    background: transparent;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:disabled {
+      opacity: var(--ml-disabled-opacity, 0.5);
+      cursor: not-allowed;
+      text-decoration: none;
+    }
+  }
+
+  .ml-camera-notice {
+    background-color: var(--status-warning-bg, #fef3c7);
+    border-color: var(--status-warning-bg-hover, #fde68a);
+    color: var(--status-warning-text, #92400e);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  // The viewfinder is a photographic surface: it stays dark in both themes.
+  .ml-camera-viewfinder {
+    background-color: var(--ml-camera-bg, #000000);
+    min-height: 12rem;
+  }
+
+  .ml-camera-starting {
+    color: var(--ml-camera-on-bg, #ffffff);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-camera-bar {
+    background: linear-gradient(to top, var(--ml-camera-scrim, rgba(0, 0, 0, 0.6)), var(--ml-camera-scrim-clear, rgba(0, 0, 0, 0)));
+  }
+
+  .ml-camera-bar-button {
+    color: var(--ml-camera-on-bg, #ffffff);
+    background-color: var(--ml-camera-control, rgba(0, 0, 0, 0.35));
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+
+    &:hover {
+      background-color: var(--ml-camera-control-hover, rgba(0, 0, 0, 0.55));
+    }
+
+    &:focus-visible {
+      outline: var(--ml-focus-ring-width, 2px) solid var(--ml-camera-on-bg, #ffffff);
+      outline-offset: 2px;
+    }
+  }
+
+  .ml-camera-shutter {
+    background-color: var(--ml-camera-on-bg, #ffffff);
+    border-color: var(--ml-camera-shutter-ring, rgba(255, 255, 255, 0.55));
+    background-clip: padding-box;
+    transition: transform var(--transition-fast, 200ms ease);
+
+    &:active {
+      transform: scale(0.92);
+    }
+
+    &:focus-visible {
+      outline: var(--ml-focus-ring-width, 2px) solid var(--ml-camera-on-bg, #ffffff);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      opacity: var(--ml-disabled-opacity, 0.5);
+      cursor: not-allowed;
+    }
+  }
+
+  .ml-camera-counter {
+    color: var(--ml-camera-on-bg, #ffffff);
+    background-color: var(--ml-camera-control-hover, rgba(0, 0, 0, 0.55));
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-camera-thumb {
+    border-color: var(--border-default, #e2e8f0);
+    background-color: var(--surface-alt-bg, #f5f5f5);
+  }
+
+  .ml-camera-remove {
+    color: var(--ml-camera-on-bg, #ffffff);
+    background-color: var(--ml-camera-control-hover, rgba(0, 0, 0, 0.55));
+
+    &:hover {
+      background-color: var(--ml-camera-control-strong, rgba(0, 0, 0, 0.75));
+    }
+
+    &:focus-visible {
+      outline: var(--ml-focus-ring-width, 2px) solid var(--ml-outline-focus, #3b82f6);
+      outline-offset: 1px;
+    }
+
+    &:disabled {
+      opacity: var(--ml-disabled-opacity, 0.5);
+      cursor: not-allowed;
+    }
+  }
+}

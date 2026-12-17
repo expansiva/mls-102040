@@ -7,6 +7,7 @@ import '/_102040_/l2/molecules/groupselectfileforupload/ml-file-upload-preview.j
 import '/_102040_/l2/molecules/groupselectfileforupload/ml-user-photo-upload.js';
 import '/_102040_/l2/molecules/groupselectfileforupload/ml-upload-file-list.js';
 import '/_102040_/l2/molecules/groupselectfileforupload/ml-file-metadata-uploader.js';
+import '/_102040_/l2/molecules/groupselectfileforupload/ml-camera-capture.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupselectfileforupload/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 
@@ -14,6 +15,7 @@ import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/
 export class GroupSelectFileForUploadIndex extends StateLitElement {
   // ── Showcase card states ─────────────────────────────────────
   @state() private cardDropzone: File[] = [];
+  @state() private cardCamera: File[] = [];
   @state() private cardPreview: File[] = [
     new File(['Quarterly report'], 'quarterly-report.pdf', { type: 'application/pdf' })
   ];
@@ -218,6 +220,25 @@ export class GroupSelectFileForUploadIndex extends StateLitElement {
                 <Trigger>Upload metadata CSV</Trigger>
                 <Helper>Limit 3 files, ensure headers match the template.</Helper>
               </groupselectfileforupload--ml-file-metadata-uploader>
+            </div>
+          </div>
+          <!-- Camera capture -->
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="h-1 bg-rose-500 rounded-t-2xl"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <p class="text-sm font-bold text-slate-900 dark:text-slate-50">Camera capture</p>
+                <code class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded">groupselectfileforupload--ml-camera-capture</code>
+              </div>
+              <p class="text-xs text-slate-400 mb-5">Photo straight from the camera: native on phones, viewfinder on desktops</p>
+              <groupselectfileforupload--ml-camera-capture
+                .value=${this.cardCamera}
+                .multiple=${true}
+                .maxFiles=${4}
+              >
+                <Label>Damage photos</Label>
+                <Helper>Up to 4 photos of the vehicle</Helper>
+              </groupselectfileforupload--ml-camera-capture>
             </div>
           </div>
         </div>

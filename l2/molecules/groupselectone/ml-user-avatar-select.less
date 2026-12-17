@@ -1,0 +1,145 @@
+/// <mls fileReference="_102040_/l2/molecules/groupselectone/ml-user-avatar-select.less" enhancement="_102020_/l2/enhancementStyleAura"/>
+
+groupselectone--ml-user-avatar-select {
+  display: block;
+}
+
+groupselectone--ml-user-avatar-select,
+div[data-widget="groupselectone--ml-user-avatar-select"] {
+
+  .ml-label {
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+    font-weight: var(--font-weight-bold, 500);
+    color: var(--text-strong, #1c1b1f);
+  }
+
+  .ml-helper {
+    color: var(--text-muted, #49454f);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-error-text {
+    color: var(--status-error-text, #ef4444);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-text {
+    color: var(--text-strong, #1c1b1f);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-text-muted {
+    color: var(--text-muted, #49454f);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-disabled {
+    opacity: var(--ml-disabled-opacity, 0.5);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .ml-spinner {
+    border-color: var(--border-default, #e2e8f0);
+    border-top-color: var(--text-strong, #1c1b1f);
+  }
+
+  .ml-avatar-trigger {
+    background-color: var(--input-bg, var(--surface-bg, #ffffff));
+    border: var(--ml-border-width, 1px) var(--ml-border-style, solid) var(--border-default, #e2e8f0);
+    border-radius: var(--radius-small, 6px);
+    min-height: 2.5rem;
+    transition: border-color var(--transition-fast, 200ms ease), box-shadow var(--transition-fast, 200ms ease);
+
+    &:focus,
+    &:focus-visible {
+      outline: none;
+      border-color: var(--ml-outline-focus, #3b82f6);
+      box-shadow: 0 0 0 var(--ml-focus-ring-width, 2px) var(--focus-ring, rgba(59, 130, 246, 0.4));
+    }
+  }
+
+  .ml-avatar-trigger-open {
+    border-color: var(--ml-outline-focus, #3b82f6);
+  }
+
+  .ml-avatar-trigger-error {
+    border-color: var(--ml-outline-error, #ef4444) !important;
+  }
+
+  .ml-avatar-name {
+    color: var(--text-strong, #1c1b1f);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-avatar-detail {
+    color: var(--text-muted, #49454f);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-avatar-photo {
+    background-color: var(--surface-alt-bg, #f5f5f5);
+  }
+
+  .ml-avatar-initials {
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+    letter-spacing: 0.02em;
+  }
+
+  // Initials tones reuse the status roles, so they follow the design system in light and dark.
+  .ml-avatar-tone-0 { background-color: var(--status-info-bg, #dbeafe); color: var(--status-info-text, #1e40af); }
+  .ml-avatar-tone-1 { background-color: var(--status-success-bg, #dcfce7); color: var(--status-success-text, #166534); }
+  .ml-avatar-tone-2 { background-color: var(--status-warning-bg, #fef3c7); color: var(--status-warning-text, #92400e); }
+  .ml-avatar-tone-3 { background-color: var(--button-primary-bg, #3b82f6); color: var(--button-primary-text, #ffffff); }
+  .ml-avatar-tone-4 { background-color: var(--selected-bg, #eff6ff); color: var(--selected-text, #1d4ed8); }
+  .ml-avatar-tone-5 { background-color: var(--status-neutral-bg, #f1f5f9); color: var(--status-neutral-text, #475569); }
+
+  .ml-avatar-panel {
+    background-color: var(--surface-bg, #ffffff);
+    border: var(--ml-border-width, 1px) var(--ml-border-style, solid) var(--border-default, #e2e8f0);
+    box-shadow: var(--shadow-medium, 0 4px 6px rgba(0, 0, 0, 0.1));
+  }
+
+  .ml-avatar-search-container {
+    background-color: var(--surface-bg, #ffffff);
+    border-color: var(--border-default, #e2e8f0);
+  }
+
+  .ml-avatar-search {
+    background-color: var(--input-bg, var(--surface-bg, #ffffff));
+    border-color: var(--border-default, #e2e8f0);
+    color: var(--text-strong, #1c1b1f);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+
+    &:focus {
+      border-color: var(--ml-outline-focus, #3b82f6);
+    }
+  }
+
+  .ml-avatar-group-label {
+    color: var(--text-muted, #49454f);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+
+  .ml-avatar-option {
+    transition: background-color var(--transition-fast, 200ms ease);
+  }
+
+  .ml-avatar-option-active {
+    background-color: var(--surface-alt-bg, #f5f5f5);
+  }
+
+  .ml-avatar-option-disabled {
+    opacity: var(--ml-disabled-opacity, 0.5);
+    cursor: not-allowed;
+  }
+
+  .ml-avatar-check {
+    color: var(--text-strong, #1c1b1f);
+  }
+
+  .ml-avatar-empty {
+    color: var(--text-muted, #49454f);
+    font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
+  }
+}

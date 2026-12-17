@@ -15,6 +15,7 @@ import '/_102040_/l2/molecules/groupselectone/ml-select-one-autocomplete.js';
 import '/_102040_/l2/molecules/groupselectone/ml-select.js';
 import '/_102040_/l2/molecules/groupselectone/ml-table-single-select.js';
 import '/_102040_/l2/molecules/groupselectone/ml-status-select.js';
+import '/_102040_/l2/molecules/groupselectone/ml-user-avatar-select.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupselectone/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 
@@ -34,6 +35,7 @@ export class GroupSelectOneIndex extends StateLitElement {
   @state() private card11 = 'eur';
   @state() private card12 = 'team';
   @state() private card13 = 'pending';
+  @state() private card14 = 'carla';
 
   // ===========================================================================
   // HERO
@@ -424,6 +426,31 @@ export class GroupSelectOneIndex extends StateLitElement {
                 <Item value="delivered" data-class="bg-[var(--status-success-bg,#dcfce7)] text-[var(--status-success-text,#166534)]">Delivered</Item>
                 <Item value="canceled" data-class="bg-[var(--status-error-bg,#fee2e2)] text-[var(--status-error-text,#991b1b)]">Canceled</Item>
               </groupselectone--ml-status-select>
+            </div>
+          </div>
+          <!-- User Avatar Select -->
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="h-1 bg-violet-500 rounded-t-2xl"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <p class="text-sm font-bold text-slate-900 dark:text-slate-50">User Avatar Select</p>
+                <code class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded">groupselectone--ml-user-avatar-select</code>
+              </div>
+              <p class="text-xs text-slate-400 mb-5">A person chosen by photo or initials, name and role</p>
+              <groupselectone--ml-user-avatar-select
+                name="card-user-avatar-select"
+                .value=${this.card14}
+                .searchable=${true}
+                .isEditing=${true}
+                @change=${(e: CustomEvent) => { this.card14 = e.detail.value; }}
+              >
+                <Label>Owner</Label>
+                <Item value="">Unassigned</Item>
+                <Item value="ana">Ana Souza <small>Field technician</small></Item>
+                <Item value="bruno">Bruno Lima <small>Field technician</small></Item>
+                <Item value="carla">Carla Mendes <small>Supervisor</small></Item>
+                <Item value="diego" disabled>Diego Ferreira <small>On vacation</small></Item>
+              </groupselectone--ml-user-avatar-select>
             </div>
           </div>
         </div>

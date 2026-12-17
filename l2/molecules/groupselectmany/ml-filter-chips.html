@@ -1,0 +1,276 @@
+<div class="bg-white dark:bg-slate-900 min-h-screen">
+  <div class="mx-auto p-8 font-sans">
+    <header class="text-center mb-12">
+      <h1 class="text-3xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Filter Chips</h1>
+      <span class="inline-block px-3 py-1 bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300 rounded-full text-sm font-medium">groupSelectMany</span>
+    </header>
+    <aura--molecules--playground--widget-playground-state-102020 state='{"playground":{"basic":{"value":"open,late"},"groups":{"value":"high"},"search":{"value":""},"disabled":{"value":"active,vip","error":"Choose at least one segment besides Active."},"states":{"value":"open","disabled":false,"readonly":false,"loading":true},"viewmode":{"value":"open,mine","isEditing":false}}}'></aura--molecules--playground--widget-playground-state-102020>
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Quick filters</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Tap to turn filters on and off; Clear turns them all off.</p>
+        <demo id="demo-basic">
+          <groupselectmany--ml-filter-chips
+            value="{{playground.basic.value}}"
+            name="filters">
+            <Label>Show</Label>
+            <Item value="open">Open</Item>
+            <Item value="late">Late <small>4</small></Item>
+            <Item value="mine">Assigned to me</Item>
+            <Item value="today">Due today</Item>
+            <Item value="done">Done</Item>
+          </groupselectmany--ml-filter-chips>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.basic.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-basic">
+              <template>
+                <groupselectmany--ml-filter-chips
+                  value="{{playground.basic.value}}"
+                  name="filters">
+                  <Label>Show</Label>
+                  <Item value="open">Open</Item>
+                  <Item value="late">Late <small>4</small></Item>
+                  <Item value="mine">Assigned to me</Item>
+                  <Item value="today">Due today</Item>
+                  <Item value="done">Done</Item>
+                </groupselectmany--ml-filter-chips>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Grouped</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Each group starts on its own line with a heading.</p>
+        <demo id="demo-groups">
+          <groupselectmany--ml-filter-chips
+            value="{{playground.groups.value}}">
+            <Label>Filters</Label>
+            <Group label="Priority">
+            <Item value="high">High</Item>
+            <Item value="medium">Medium</Item>
+            <Item value="low">Low</Item>
+            </Group>
+            <Group label="Channel">
+            <Item value="email">Email</Item>
+            <Item value="phone">Phone</Item>
+            <Item value="chat">Chat</Item>
+            </Group>
+          </groupselectmany--ml-filter-chips>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.groups.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-groups">
+              <template>
+                <groupselectmany--ml-filter-chips
+                  value="{{playground.groups.value}}">
+                  <Label>Filters</Label>
+                  <Group label="Priority">
+                  <Item value="high">High</Item>
+                  <Item value="medium">Medium</Item>
+                  <Item value="low">Low</Item>
+                  </Group>
+                  <Group label="Channel">
+                  <Item value="email">Email</Item>
+                  <Item value="phone">Phone</Item>
+                  <Item value="chat">Chat</Item>
+                  </Group>
+                </groupselectmany--ml-filter-chips>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Searchable with a limit</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Filter the chips by text; at most 3 can be on at once.</p>
+        <demo id="demo-search">
+          <groupselectmany--ml-filter-chips
+            value="{{playground.search.value}}"
+            searchable="true"
+            max-selection="3">
+            <Label>Categories</Label>
+            <Item value="fuel">Fuel</Item>
+            <Item value="tolls">Tolls</Item>
+            <Item value="meals">Meals</Item>
+            <Item value="lodging">Lodging</Item>
+            <Item value="parts">Parts</Item>
+            <Item value="tools">Tools</Item>
+            <Item value="other">Other</Item>
+            <Empty>No category with this name.</Empty>
+          </groupselectmany--ml-filter-chips>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.search.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-search">
+              <template>
+                <groupselectmany--ml-filter-chips
+                  value="{{playground.search.value}}"
+                  searchable="true"
+                  max-selection="3">
+                  <Label>Categories</Label>
+                  <Item value="fuel">Fuel</Item>
+                  <Item value="tolls">Tolls</Item>
+                  <Item value="meals">Meals</Item>
+                  <Item value="lodging">Lodging</Item>
+                  <Item value="parts">Parts</Item>
+                  <Item value="tools">Tools</Item>
+                  <Item value="other">Other</Item>
+                  <Empty>No category with this name.</Empty>
+                </groupselectmany--ml-filter-chips>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Locked chip and error</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">A disabled chip keeps its state, even when clearing.</p>
+        <demo id="demo-disabled">
+          <groupselectmany--ml-filter-chips
+            value="{{playground.disabled.value}}"
+            error="{{playground.disabled.error}}"
+            required="true">
+            <Label>Customers</Label>
+            <Item value="active" disabled>Active</Item>
+            <Item value="vip">VIP</Item>
+            <Item value="new">New</Item>
+            <Item value="inactive">Inactive</Item>
+            <Helper>Hidden while there is an error.</Helper>
+          </groupselectmany--ml-filter-chips>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.disabled.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-text-102020 label="error" value="{{playground.disabled.error}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-disabled">
+              <template>
+                <groupselectmany--ml-filter-chips
+                  value="{{playground.disabled.value}}"
+                  error="{{playground.disabled.error}}"
+                  required="true">
+                  <Label>Customers</Label>
+                  <Item value="active" disabled>Active</Item>
+                  <Item value="vip">VIP</Item>
+                  <Item value="new">New</Item>
+                  <Item value="inactive">Inactive</Item>
+                  <Helper>Hidden while there is an error.</Helper>
+                </groupselectmany--ml-filter-chips>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">Disabled, read-only and loading</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Toggle the states.</p>
+        <demo id="demo-states">
+          <groupselectmany--ml-filter-chips
+            value="{{playground.states.value}}"
+            disabled="{{playground.states.disabled}}"
+            readonly="{{playground.states.readonly}}"
+            loading="{{playground.states.loading}}">
+            <Label>Status</Label>
+            <Item value="open">Open</Item>
+            <Item value="paused">Paused</Item>
+            <Item value="closed">Closed</Item>
+          </groupselectmany--ml-filter-chips>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.states.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="disabled" value="{{playground.states.disabled}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="readonly" value="{{playground.states.readonly}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="loading" value="{{playground.states.loading}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-states">
+              <template>
+                <groupselectmany--ml-filter-chips
+                  value="{{playground.states.value}}"
+                  disabled="{{playground.states.disabled}}"
+                  readonly="{{playground.states.readonly}}"
+                  loading="{{playground.states.loading}}">
+                  <Label>Status</Label>
+                  <Item value="open">Open</Item>
+                  <Item value="paused">Paused</Item>
+                  <Item value="closed">Closed</Item>
+                </groupselectmany--ml-filter-chips>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">View mode</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Only the active filters, as static tags.</p>
+        <demo id="demo-viewmode">
+          <groupselectmany--ml-filter-chips
+            value="{{playground.viewmode.value}}"
+            is-editing="{{playground.viewmode.isEditing}}">
+            <Label>Active filters</Label>
+            <Item value="open">Open</Item>
+            <Item value="late">Late</Item>
+            <Item value="mine">Assigned to me</Item>
+          </groupselectmany--ml-filter-chips>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="value" value="{{playground.viewmode.value}}"></aura--molecules--playground--widget-playground-state-text-102020>
+            <aura--molecules--playground--widget-playground-state-boolean-102020 label="is-editing" value="{{playground.viewmode.isEditing}}"></aura--molecules--playground--widget-playground-state-boolean-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-viewmode">
+              <template>
+                <groupselectmany--ml-filter-chips
+                  value="{{playground.viewmode.value}}"
+                  is-editing="{{playground.viewmode.isEditing}}">
+                  <Label>Active filters</Label>
+                  <Item value="open">Open</Item>
+                  <Item value="late">Late</Item>
+                  <Item value="mine">Assigned to me</Item>
+                </groupselectmany--ml-filter-chips>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+    </section>
+  </div>
+</div>

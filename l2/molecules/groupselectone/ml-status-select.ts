@@ -155,7 +155,7 @@ export class MlStatusSelectMolecule extends MoleculeAuraElement {
   // Standalone items first, then grouped items in document order.
   private getAllItems(): StatusItem[] {
     const items: StatusItem[] = [];
-    for (const el of this.getSlots('Item')) {
+    for (const el of this.getSlots('Item').filter(el => !el.closest('Group'))) {
       const item = this.readItem(el, '', '');
       if (item) items.push(item);
     }

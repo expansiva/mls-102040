@@ -8,6 +8,8 @@ import '/_102040_/l2/molecules/groupselectmany/ml-multi-select-dropdown.js';
 import '/_102040_/l2/molecules/groupselectmany/ml-popover-multi-select.js';
 import '/_102040_/l2/molecules/groupselectmany/ml-tree-multi-select.js';
 import '/_102040_/l2/molecules/groupselectmany/ml-table-multi-select.js';
+import '/_102040_/l2/molecules/groupselectmany/ml-filter-chips.js';
+import '/_102040_/l2/molecules/groupselectmany/ml-weekday-picker.js';
 import { molecules, scenarios } from '/_102040_/l2/molecules/groupselectmany/index.defs.js';
 import { renderCatalogReferenceTable } from '/_102020_/l2/aura/molecules/shared/indexReferenceTable.js';
 
@@ -20,6 +22,8 @@ export class GroupSelectManyIndex extends StateLitElement {
   @state() private cardPopover = 'basic,pro';
   @state() private cardTree = 'north-america,eu-west';
   @state() private cardTable = 'basic,pro';
+  @state() private cardFilterChips = 'open,late';
+  @state() private cardWeekdays = '1,3,5';
 
   // ===========================================================================
   // HERO
@@ -262,6 +266,50 @@ export class GroupSelectManyIndex extends StateLitElement {
                 </Item>
                 <Empty>No plans available</Empty>
               </groupselectmany--ml-table-multi-select>
+            </div>
+          </div>
+          <!-- Filter chips -->
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="h-1 bg-teal-500 rounded-t-2xl"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <p class="text-sm font-bold text-slate-900 dark:text-slate-50">Filter chips</p>
+                <code class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded">groupselectmany--ml-filter-chips</code>
+              </div>
+              <p class="text-xs text-slate-400 mb-5">Quick filters toggled with one tap each</p>
+              <groupselectmany--ml-filter-chips
+                name="card-filter-chips"
+                .value=${this.cardFilterChips}
+                .isEditing=${true}
+                @change=${(e: CustomEvent) => { this.cardFilterChips = e.detail.value; }}
+              >
+                <Label>Show</Label>
+                <Item value="open">Open</Item>
+                <Item value="late">Late</Item>
+                <Item value="mine">Assigned to me</Item>
+                <Item value="today">Due today</Item>
+                <Item value="done">Done</Item>
+              </groupselectmany--ml-filter-chips>
+            </div>
+          </div>
+          <!-- Weekday picker -->
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="h-1 bg-indigo-500 rounded-t-2xl"></div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-1">
+                <p class="text-sm font-bold text-slate-900 dark:text-slate-50">Weekday picker</p>
+                <code class="text-xs bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded">groupselectmany--ml-weekday-picker</code>
+              </div>
+              <p class="text-xs text-slate-400 mb-5">Days of the week as round toggles, valued by ISO day number</p>
+              <groupselectmany--ml-weekday-picker
+                name="card-weekdays"
+                .value=${this.cardWeekdays}
+                .isEditing=${true}
+                @change=${(e: CustomEvent) => { this.cardWeekdays = e.detail.value; }}
+              >
+                <Label>Class days</Label>
+                <Helper>Stored as ISO day numbers (1 = Monday)</Helper>
+              </groupselectmany--ml-weekday-picker>
             </div>
           </div>
         </div>
