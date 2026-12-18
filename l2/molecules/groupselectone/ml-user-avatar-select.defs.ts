@@ -39,5 +39,5 @@ Choose one person — the owner of a task, the professional of an appointment, t
 
 # Notes
 - Item markup example: <Item value="u42"><img src="/photos/ana.jpg" alt=""> Ana Souza <small>Technician</small></Item>.
-- An item for "nobody" can be given with an empty value, for example <Item value="">Unassigned</Item>.
+- An item for "nobody" can be given with an empty value, for example <Item value="">Unassigned</Item>; it shows a neutral figure instead of initials.
 - The trigger is a combobox and the list a listbox whose options expose selected and disabled states.`;

@@ -24,7 +24,7 @@ Quick filters shown as a row of toggle chips above a list or board — status, p
 - Show a "Clear" action next to the label while any chip that can be changed is active; it turns them all off in one change.
 - Show group headings on their own line when items are grouped, with the group's data-class applied to the heading.
 - Filter the chips by their text when searchable, showing the empty content (or a default message) when nothing matches.
-- Respect the maximum selection: once reached, inactive chips are shown as unavailable.
+- Respect the maximum selection: once reached, inactive chips are shown as unavailable. A maximum of one is a single choice: a new chip replaces the selected one instead of being blocked.
 - Show placeholder chips while loading, the label and helper when provided, a required mark on the label, and an externally provided error instead of the helper.
 - In view mode, show only the active chips as static tags (or an em dash), with no interaction.
 

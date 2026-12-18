@@ -166,8 +166,14 @@ export class MlFilterChipsMolecule extends MoleculeAuraElement {
     return this.isEditing && !this.disabled && !this.readonly && !this.loading;
   }
 
+  // A limit of one makes the chips a single choice: a new chip replaces the current one.
+  private isSingleChoice(): boolean {
+    return this.maxSelection === 1;
+  }
+
   private isBlocked(item: ChipItem, selected: Set<string>): boolean {
     if (item.disabled) return true;
+    if (this.isSingleChoice()) return false;
     return !selected.has(item.value) && this.maxSelection > 0 && selected.size >= this.maxSelection;
   }
 
@@ -189,7 +195,14 @@ export class MlFilterChipsMolecule extends MoleculeAuraElement {
     const selected = new Set(this.getSelected());
     if (this.isBlocked(item, selected)) return;
     if (selected.has(item.value)) selected.delete(item.value);
-    else selected.add(item.value);
+    else {
+      if (this.isSingleChoice()) {
+        // A disabled chip keeps its state, so it is never the one replaced.
+        const locked = new Set(this.getAllItems().filter(i => i.disabled).map(i => i.value));
+        for (const v of [...selected]) if (!locked.has(v)) selected.delete(v);
+      }
+      selected.add(item.value);
+    }
     this.focusValue = item.value;
     this.commit(selected);
   }

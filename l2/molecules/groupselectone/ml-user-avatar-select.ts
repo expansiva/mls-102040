@@ -441,6 +441,10 @@ export class MlUserAvatarSelectMolecule extends MoleculeAuraElement {
     if (item.photo) {
       return html`<img class="${cn('ml-avatar-photo shrink-0 rounded-full object-cover', box)}" src=${item.photo} alt=${item.photoAlt} loading="lazy" />`;
     }
+    // The empty value is nobody (or everybody, in a filter): a neutral figure, not initials.
+    if (item.value === '') {
+      return html`<span class="${cn('ml-avatar-initials ml-avatar-none flex shrink-0 items-center justify-center rounded-full', box)}" aria-hidden="true"><svg class="ml-avatar-none-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0H3z"></path></svg></span>`;
+    }
     return html`<span class="${cn('ml-avatar-initials flex shrink-0 items-center justify-center rounded-full font-semibold', `ml-avatar-tone-${this.tone(item.value)}`, box)}" aria-hidden="true">${this.initials(item.name)}</span>`;
   }
 
