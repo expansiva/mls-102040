@@ -12,7 +12,7 @@ export const layoutConfig = {
 export const skill = `# Metadata
 - TagName: groupviewtable--ml-record-form-table
 # Objective
-Table for keeping records with many fields: opening a body row that has a direct Detail replaces the list with that form, titled with the Detail label when the label is present, and returning restores the list as it was. Creating does the same when NewRecordRow has a direct Detail child; without that child the new record is a draft row in the list, including when the list is empty. Custom row actions such as retire or restore stay on the row. save-status on a TableRow or on NewRecordRow is optional: with it, save keeps the form or the draft open until the status goes through loading and then success; without it, save closes as before. On screens up to 640px each list row becomes a card, and an open form keeps back and the title at the top and the actions at the foot. The page supplies the content and the values.
+Table for keeping records with many fields: creating or opening a record replaces the list with its form, titled with the record name, and returning restores the list as it was. Custom row actions such as retire or restore stay on the row. The form stays open until its save succeeds when it receives the save status. On narrow screens each row becomes a card. The page supplies the content and the values.
 # Responsibilities
 - Presents the supplied caption, header, body, footer, rows, header cells, and data cells as the record list, with the table as the primary list-view element.
 - Shows an action column after the data columns when row actions are supplied for a record or new-record draft, visually distinguishing and grouping the available record controls.

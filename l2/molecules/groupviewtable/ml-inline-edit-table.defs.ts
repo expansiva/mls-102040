@@ -12,7 +12,7 @@ export const skill = `# Metadata
 - TagName: groupviewtable--ml-inline-edit-table
 
 # Objective
-Table for keeping short records: creates and corrects each record on its own row, with save, cancel, delete and custom row actions such as retire or restore. save-status on a TableRow or on NewRecordRow is optional: with it, that row stays open until the status goes through loading and then success; without it, save closes the row as before. On screens up to 640px each row becomes a card, and column reorder and resize do not apply. The page supplies the values; it also sorts, paginates and selects rows.
+Table for keeping short records: creates and corrects each record on its own row, with save, cancel, delete and custom row actions such as retire or restore. A row stays open until its save succeeds when it receives the save status. On narrow screens each row becomes a card. The page supplies the values; it also sorts, paginates and selects rows.
 
 # Responsibilities
 - Presents the supplied \`TableCaption\`, \`TableHeader\`, \`TableBody\` and \`TableFooter\` in that order, with \`TableRow\` inside each section, \`TableHead\` as header cells and \`TableCell\` as data cells; displays a supplied \`error\` message below the table.

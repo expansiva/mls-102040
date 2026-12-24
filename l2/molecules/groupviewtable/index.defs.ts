@@ -84,7 +84,7 @@ Group objective: Displays structured data in tabular format. Data provided via T
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-data-table-minimal.js';\`
 - **groupviewtable--ml-grouping-table** — A table that groups rows according to a user-selected column, displaying collapsible group headers above each set of rows. The grouping column choice is restricted to columns marked as groupable in the predefined header configuration. It follows the groupViewTable group contract, supporting selection, sorting, pagination, editing propagation, loading, empty, error, and disabled states.
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-grouping-table.js';\`
-- **groupviewtable--ml-inline-edit-table** — Table for keeping short records: creates and corrects each record on its own row, with save, cancel, delete and custom row actions such as retire or restore. The page supplies the values; it also sorts, paginates and selects rows.
+- **groupviewtable--ml-inline-edit-table** — Table for keeping short records: creates and corrects each record on its own row, with save, cancel, delete and custom row actions such as retire or restore. A row stays open until its save succeeds when it receives the save status. On narrow screens each row becomes a card. The page supplies the values; it also sorts, paginates and selects rows.
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-inline-edit-table.js';\`
 - **groupviewtable--ml-lazy-record-detail-table** — Presents records in a sortable, pageable table with on-demand expandable detail rows, following the groupViewTable contract for table content, selection, states, events, and accessibility.
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-lazy-record-detail-table.js';\`
@@ -92,7 +92,7 @@ Group objective: Displays structured data in tabular format. Data provided via T
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-lcrud-detail-grid.js';\`
 - **groupviewtable--ml-pivot-table** — Provide a pivot table interface that interprets dynamic table intent through column sorting and externally controlled group expansion. It renders tabular data with headers, body, and footer while delegating calculations, groupings, and aggregation logic to the consumer.
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-pivot-table.js';\`
-- **groupviewtable--ml-record-form-table** — Table for keeping records with many fields: opening a record replaces the list with its form, and returning restores the list as it was. Custom row actions such as retire or restore stay on the row. The page supplies the content and the values.
+- **groupviewtable--ml-record-form-table** — Table for keeping records with many fields: creating or opening a record replaces the list with its form, titled with the record name, and returning restores the list as it was. Custom row actions such as retire or restore stay on the row. The form stays open until its save succeeds when it receives the save status. On narrow screens each row becomes a card. The page supplies the content and the values.
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-record-form-table.js';\`
 - **groupviewtable--ml-responsive-data-table** — Presents data in an accessible, responsive tabular listing using the groupViewTable contract, with optional captions, sorting, row selection, pagination, loading, empty, editing, disabled, and error states.
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-responsive-data-table.js';\`
