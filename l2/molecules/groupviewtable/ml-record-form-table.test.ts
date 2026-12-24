@@ -3,9 +3,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
+import less from 'less';
 
 test('new record opens a draft row or its form, and pagination waits for a second page', async (context) => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
@@ -403,6 +404,232 @@ test('save-status keeps the row, the form and the draft open until loading then 
     await status('a', 'success');
     state = await see();
     assert.equal(state.open, false);
+
+    await page.close();
+  } finally {
+    await browser.close();
+  }
+});
+
+test('a narrow list and form are cards, and a key born in a control stays there', async (context) => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
+  const playwrightPath = path.join(root, 'tools/browser/node_modules/playwright/index.mjs');
+  if (!existsSync(playwrightPath)) {
+    context.skip('Local Playwright is not installed');
+    return;
+  }
+  const { chromium } = await import(pathToFileURL(playwrightPath).href);
+  if (!existsSync(chromium.executablePath())) {
+    context.skip('Local Chromium is not installed');
+    return;
+  }
+  const lessPath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'ml-record-form-table.less');
+  const css = (await less.render(readFileSync(lessPath, 'utf8'), { filename: lessPath })).css;
+  const result = await build({
+    stdin: {
+      contents: `
+        import '/_102040_/l2/molecules/groupviewtable/ml-record-form-table.ts';
+        const head = '<TableHeader><TableRow><TableHead key="name">Nome</TableHead><TableHead key="price">Preco</TableHead></TableRow></TableHeader>';
+        const footer = '<TableFooter><RowAction action="new">Novo</RowAction></TableFooter>';
+        const lineActions = '<RowActions><RowAction action="edit">Editar</RowAction><RowAction action="save">Salvar</RowAction><RowAction action="cancel">Cancelar</RowAction><RowAction action="retire"><button type="button" class="act">Aposentar</button></RowAction></RowActions>';
+        const draftActions = '<RowActions><RowAction action="save">Salvar</RowAction><RowAction action="cancel">Cancelar</RowAction></RowActions>';
+        const row = '<TableRow key="a"><TableCell><input class="nome" value="Alpha"></TableCell><TableCell>Plano mensal da academia</TableCell>' + lineActions + '</TableRow>';
+        const draft = '<NewRecordRow key="novo"><TableCell><input class="nome" value=""></TableCell><TableCell><input class="preco" value=""></TableCell>' + draftActions + '</NewRecordRow>';
+        const form = '<TableBody><TableRow key="a"><TableCell>Alpha</TableCell><Detail label="Alpha nome"><input class="ficha" value="Carla"></Detail><RowActions><RowAction action="open">Abrir</RowAction><RowAction action="edit">Editar</RowAction><RowAction action="save"><button type="button" class="act">Salvar</button></RowAction><RowAction action="cancel">Cancelar</RowAction></RowActions></TableRow></TableBody>';
+        window.mount = (html, selectable) => {
+          const host = document.createElement('div');
+          document.body.replaceChildren(host);
+          const el = document.createElement('groupviewtable--ml-record-form-table');
+          if (selectable) el.setAttribute('selectable', '');
+          el.innerHTML = html;
+          window.clicks = 0;
+          el.addEventListener('click', (event) => {
+            if (event.target.closest && event.target.closest('button.act')) window.clicks += 1;
+          }, true);
+          host.append(el);
+          return true;
+        };
+        window.listHtml = head + '<TableBody>' + row + '</TableBody>' + footer + draft;
+        window.formHtml = head + form + footer;
+        window.clickText = (text) => {
+          const node = Array.from(document.querySelectorAll('[data-ml-action], .ml-back-button')).find((el) => (el.textContent || '').includes(text) && !el.classList.contains('ml-action-hidden'));
+          node?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+          return !!node;
+        };
+        window.measure = () => {
+          const host = document.querySelector('groupviewtable--ml-record-form-table');
+          const box = host.getBoundingClientRect();
+          const visible = (el) => {
+            const style = getComputedStyle(el);
+            if (style.display === 'none' || style.visibility === 'hidden') return false;
+            const rect = el.getBoundingClientRect();
+            return rect.width > 0 || rect.height > 0;
+          };
+          const clipped = Array.from(host.querySelectorAll('td, input, .ml-row-action, .ml-card-label, .ml-back-button, .ml-detail-title')).filter((el) => {
+            if (!visible(el)) return false;
+            const rect = el.getBoundingClientRect();
+            return rect.right > box.right + 1 || rect.left < box.left - 1;
+          }).length;
+          const rowLabels = Array.from(host.querySelectorAll('tr[data-row-key="a"] .ml-card-label, tr.ml-draft-row .ml-card-label')).filter(visible).map((el) => el.textContent);
+          const cells = Array.from(host.querySelectorAll('tr[data-row-key="a"] td')).filter(visible);
+          const lastCell = cells[cells.length - 1];
+          const action = Array.from(host.querySelectorAll('tr[data-row-key="a"] .ml-row-action')).find(visible);
+          const actionRect = action ? action.getBoundingClientRect() : null;
+          const input = document.querySelector('tr[data-row-key="a"] input.nome, section[data-row-key="a"] input.ficha');
+          const back = host.querySelector('.ml-back-button');
+          const title = host.querySelector('.ml-detail-title');
+          const formAction = Array.from(host.querySelectorAll('.ml-detail-actions .ml-row-action')).find(visible) || null;
+          const content = host.querySelector('.ml-detail-content');
+          return {
+            clipped,
+            scroll: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+            labels: rowLabels,
+            actionH: actionRect ? actionRect.height : 0,
+            actionsAtFoot: !!(action && lastCell && action.closest('td') === lastCell),
+            thead: host.querySelector('thead') ? getComputedStyle(host.querySelector('thead')).display : '',
+            table: host.querySelector('table') ? getComputedStyle(host.querySelector('table')).display : '',
+            value: input ? input.value : '',
+            same: input === window.kept,
+            form: !!(back && title && content && formAction),
+            backAbove: !!(back && content && back.getBoundingClientRect().bottom <= content.getBoundingClientRect().top + 1),
+            titleAbove: !!(title && content && title.getBoundingClientRect().bottom <= content.getBoundingClientRect().top + 1),
+            actionsBelow: !!(formAction && content && formAction.getBoundingClientRect().top >= content.getBoundingClientRect().bottom - 1),
+            actionsBeside: !!(formAction && content && formAction.getBoundingClientRect().top < content.getBoundingClientRect().top),
+            formActionH: formAction ? formAction.getBoundingClientRect().height : 0,
+            selected: host.getAttribute('value') || '',
+            clicks: window.clicks,
+          };
+        };
+      `,
+      resolveDir: root,
+      loader: 'ts',
+    },
+    bundle: true,
+    write: false,
+    format: 'iife',
+    platform: 'browser',
+    tsconfigRaw: { compilerOptions: { experimentalDecorators: true, useDefineForClassFields: false } },
+    plugins: [{ name: 'project aliases', setup(plugin) {
+      plugin.onResolve({ filter: /^\/_\d+_\// }, args => ({
+        path: (() => {
+          const file = path.join(root, `mls-${args.path.slice(2, 8)}`, args.path.slice(10));
+          const candidates = [file, file.replace(/\.js$/, '.ts'), `${file}.ts`];
+          return candidates.find((candidate) => existsSync(candidate)) ?? file;
+        })(),
+      }));
+    } }],
+  });
+
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto('about:blank');
+    await page.addStyleTag({ content: 'html,body{margin:0} groupviewtable--ml-record-form-table{display:block;max-width:100%}' });
+    await page.addStyleTag({ content: css });
+    await page.addScriptTag({ content: result.outputFiles[0].text });
+    const fit = async (width: number) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.waitForTimeout(50);
+      return page.evaluate(() => (window as any).measure());
+    };
+
+    await page.setViewportSize({ width: 900, height: 800 });
+    await page.evaluate(() => (window as any).mount((window as any).listHtml, true));
+    await page.waitForTimeout(50);
+    const wide = await fit(900);
+    assert.equal(wide.thead, 'table-header-group');
+    assert.equal(wide.table, 'table');
+    assert.deepEqual(wide.labels, []);
+
+    for (const width of [390, 360]) {
+      const read = await fit(width);
+      assert.equal(read.scroll, false, `scroll ${width}`);
+      assert.equal(read.clipped, 0, `clipped ${width}`);
+      assert.deepEqual(read.labels, ['Nome', 'Preco']);
+      assert.equal(read.actionsAtFoot, true);
+      assert.ok(read.actionH >= 44, `action ${read.actionH}`);
+    }
+
+    await fit(900);
+    await page.evaluate(() => (window as any).clickText('Editar'));
+    await page.waitForTimeout(50);
+    await page.evaluate(() => {
+      const input = document.querySelector('tr[data-row-key="a"] input.nome') as HTMLInputElement;
+      input.value = 'Musculacao';
+      (window as any).kept = input;
+    });
+    const edited = await fit(390);
+    assert.equal(edited.scroll, false);
+    assert.equal(edited.clipped, 0);
+    assert.equal(edited.same, true);
+    assert.equal(edited.value, 'Musculacao');
+    const tightEdit = await fit(360);
+    assert.equal(tightEdit.scroll, false);
+    assert.equal(tightEdit.clipped, 0);
+    assert.equal(tightEdit.value, 'Musculacao');
+
+    await page.evaluate(() => (window as any).clickText('Novo'));
+    await page.waitForTimeout(50);
+    const draft = await fit(390);
+    assert.equal(draft.scroll, false);
+    assert.equal(draft.clipped, 0);
+    const draftLabels = await page.evaluate(() => Array.from(document.querySelectorAll('tr.ml-draft-row .ml-card-label')).map((el) => el.textContent));
+    assert.deepEqual(draftLabels, ['Nome', 'Preco']);
+    const draftTight = await fit(360);
+    assert.equal(draftTight.scroll, false);
+    assert.equal(draftTight.clipped, 0);
+
+    const backWide = await fit(900);
+    assert.equal(backWide.thead, 'table-header-group');
+    assert.equal(backWide.table, 'table');
+    assert.equal(backWide.value, 'Musculacao');
+
+    await page.locator('tr[data-row-key="a"] button.act').focus();
+    await page.keyboard.press('Space');
+    await page.waitForTimeout(50);
+    const afterButton = await page.evaluate(() => (window as any).measure());
+    assert.equal(afterButton.selected, '');
+    assert.equal(afterButton.clicks, 1);
+
+    await page.locator('tr[data-row-key="a"] input.nome').focus();
+    await page.keyboard.press('Space');
+    await page.waitForTimeout(50);
+    const afterField = await page.evaluate(() => {
+      const input = document.querySelector('tr[data-row-key="a"] input.nome') as HTMLInputElement;
+      const host = document.querySelector('groupviewtable--ml-record-form-table');
+      return { value: input.value, selected: host?.getAttribute('value') || '' };
+    });
+    assert.equal(afterField.value, 'Musculacao ');
+    assert.equal(afterField.selected, '');
+
+    await page.evaluate(() => (window as any).mount((window as any).formHtml, false));
+    await page.waitForTimeout(50);
+    await page.evaluate(() => (window as any).clickText('Abrir'));
+    await page.waitForTimeout(50);
+    const formWide = await fit(900);
+    assert.equal(formWide.form, true);
+    assert.equal(formWide.actionsBeside, true);
+    assert.equal(formWide.actionsBelow, false);
+
+    await page.evaluate(() => {
+      const input = document.querySelector('section[data-row-key="a"] input.ficha') as HTMLInputElement;
+      input.value = 'Pilates';
+      (window as any).kept = input;
+    });
+    for (const width of [390, 360]) {
+      const form = await fit(width);
+      assert.equal(form.scroll, false, `form scroll ${width}`);
+      assert.equal(form.clipped, 0, `form clipped ${width}`);
+      assert.equal(form.backAbove, true);
+      assert.equal(form.titleAbove, true);
+      assert.equal(form.actionsBelow, true);
+      assert.ok(form.formActionH >= 44, `form action ${form.formActionH}`);
+      assert.equal(form.same, true);
+      assert.equal(form.value, 'Pilates');
+    }
+    const formBack = await fit(900);
+    assert.equal(formBack.actionsBeside, true);
+    assert.equal(formBack.value, 'Pilates');
 
     await page.close();
   } finally {

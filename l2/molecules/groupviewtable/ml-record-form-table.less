@@ -161,12 +161,54 @@ groupviewtable--ml-record-form-table {
     border-radius: var(--radius-small, 6px);
   }
 
+  .ml-table-scroll {
+    max-width: 100%;
+    overflow: auto;
+  }
+
+  .ml-card-label {
+    display: none;
+  }
+
+  .ml-cell-value {
+    display: contents;
+  }
+
   .ml-record-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "top actions"
+      "content content";
+    gap: 1rem;
+    align-items: center;
     color: var(--text-strong, #1c1b1f);
     background: var(--surface-bg, #ffffff);
     border: var(--ml-border-width, 1px) var(--ml-border-style, solid) var(--border-default, #e2e8f0);
     border-radius: var(--radius-small, 6px);
     box-shadow: var(--shadow-small, 0 1px 3px rgba(0,0,0,.1));
+  }
+
+  .ml-detail-top {
+    display: flex;
+    grid-area: top;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .ml-detail-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ml-detail-content {
+    grid-area: content;
+  }
+
+  .ml-detail-actions {
+    grid-area: actions;
+    justify-content: flex-end;
   }
 
   .ml-detail-content {
@@ -186,6 +228,115 @@ groupviewtable--ml-record-form-table {
 
   .ml-disabled {
     opacity: var(--ml-disabled-opacity, 0.5);
+  }
+
+  @media (max-width: 640px) {
+    .ml-table-scroll {
+      overflow-x: hidden;
+    }
+
+    table,
+    thead,
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: 100%;
+    }
+
+    table {
+      width: 100% !important;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      margin: 0 0 0.75rem;
+      border: var(--ml-border-width, 1px) var(--ml-border-style, solid) var(--border-default, #e2e8f0);
+      border-radius: var(--radius-medium, 8px);
+      box-shadow: var(--shadow-small, 0 1px 3px rgba(0, 0, 0, 0.1));
+    }
+
+    tbody td {
+      display: grid;
+      grid-template-columns: minmax(5rem, 35%) minmax(0, 1fr);
+      gap: 0.5rem;
+      align-items: start;
+      border-bottom: var(--ml-border-width, 1px) var(--ml-border-style, solid) var(--border-default, #e2e8f0);
+      box-sizing: border-box;
+    }
+
+    tbody td:last-child {
+      border-bottom: 0;
+    }
+
+    tbody td.ml-select-cell {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .ml-card-label {
+      display: block;
+      min-width: 0;
+      font-size: var(--font-size-xs, 0.75rem);
+    }
+
+    .ml-cell-value {
+      display: block;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .ml-cell-value input,
+    .ml-cell-value select,
+    .ml-cell-value textarea,
+    .ml-detail-content input,
+    .ml-detail-content select,
+    .ml-detail-content textarea {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    tbody td.ml-actions-column {
+      display: block;
+      white-space: normal;
+      border-left: 0;
+
+      .ml-row-action {
+        min-width: 44px;
+        min-height: 44px;
+        justify-content: center;
+      }
+    }
+
+    .ml-record-detail {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "top"
+        "content"
+        "actions";
+    }
+
+    .ml-detail-actions {
+      justify-content: flex-start;
+
+      .ml-row-action {
+        min-width: 44px;
+        min-height: 44px;
+        justify-content: center;
+      }
+    }
+
+    .ml-back-button {
+      min-width: 44px;
+      min-height: 44px;
+    }
   }
 }
 
