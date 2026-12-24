@@ -636,3 +636,13 @@ test('a narrow list and form are cards, and a key born in a control stays there'
     await browser.close();
   }
 });
+
+test('every this.emit call names the event with a string literal', () => {
+  const source = readFileSync(new URL('./ml-record-form-table.ts', import.meta.url), 'utf8');
+  const calls = [...source.matchAll(/this\.emit\(/g)];
+  assert.ok(calls.length > 0);
+  for (const call of calls) {
+    const rest = source.slice((call.index ?? 0) + 'this.emit('.length);
+    assert.match(rest, /^['"][^'"]+['"]/, `emit at ${call.index} uses a variable name`);
+  }
+});

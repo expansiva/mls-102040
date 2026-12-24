@@ -197,7 +197,8 @@ export class GroupViewTableMlRecordFormTableMolecule extends MoleculeAuraElement
       this.emit('edit', { key });
       if (!this.hasAttribute('editing-rows')) this.privateEditingKey = key;
     } else if ((name === 'save' || name === 'cancel') && editing) {
-      this.emit(name, isNew ? { key, isNew: true } : { key });
+      const detail = isNew ? { key, isNew: true } : { key };
+      if (name === 'save') this.emit('save', detail); else this.emit('cancel', detail);
       const gate = this.gateKey(key, isNew);
       const source = this.statusElement(key, isNew);
       if (name === 'cancel') {
