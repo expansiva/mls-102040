@@ -188,6 +188,12 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
  private draftOpen = false;
 
  /**
+  * Rows armed by a `save` while `<TableRow save-status>` or `<NewRecordRow save-status>` is present.
+  * The row stays open until that status moves through `loading` and then `success`.
+  */
+ private saveGates = new Map<string, { sawLoading: boolean; seen: string; hold: boolean }>();
+
+ /**
   * The row being edited when the MOLECULE owns the mode — the case where the consumer did not
   * write `editing-rows`. See `editingKeys()` for the rule of who is in charge.
   */
@@ -218,6 +224,7 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
   */
  updated() {
  this.propagateEditingState();
+ this.followSaveStatus();
  }
 
  /**
@@ -652,6 +659,65 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
  this.draftOpen = false;
  }
 
+ private saveStatus(el: Element | null): string | null {
+ if (!el || !el.hasAttribute('save-status')) return null;
+ return (el.getAttribute('save-status') || '').trim();
+ }
+
+ private armSave(gate: string, el: Element) {
+ this.saveGates.set(gate, { sawLoading: false, seen: this.saveStatus(el) ?? '', hold: false });
+ }
+
+ private dropSave(gate: string) {
+ this.saveGates.delete(gate);
+ }
+
+ /** `save-status` present: emit and stay open. Absent: the caller closes as before. */
+ private keepsOpen(el: Element): boolean {
+ return el.hasAttribute('save-status');
+ }
+
+ private savingElement(gate: string): Element | null {
+ if (gate.startsWith('new:')) return this.draftRow?.element ?? null;
+ const key = gate.slice(4);
+ return this.parsedRows.find((row) => row.key === key)?.element ?? null;
+ }
+
+ private followSaveStatus() {
+ for (const [gate, state] of Array.from(this.saveGates.entries())) {
+ const status = this.saveStatus(this.savingElement(gate));
+ if (status === null) {
+ this.saveGates.delete(gate);
+ continue;
+ }
+ if (status === state.seen) continue;
+ state.seen = status;
+ if (!['idle', 'loading', 'success', 'error'].includes(status)) {
+ console.warn(`ml-inline-edit-table save-status inválido: ${status}`);
+ continue;
+ }
+ if (state.hold) continue;
+ if (status === 'loading') state.sawLoading = true;
+ else if (status === 'error') {
+ state.sawLoading = false;
+ state.hold = true;
+ } else if (status === 'success' && state.sawLoading) {
+ this.saveGates.delete(gate);
+ if (gate.startsWith('new:')) this.closeDraft();
+ else this.closeRowEditing(gate.slice(4));
+ }
+ }
+ }
+
+ private rowIsSaving(el: Element | null): boolean {
+ return this.saveStatus(el) === 'loading';
+ }
+
+ private anyRowSaving(): boolean {
+ if (this.rowIsSaving(this.draftRow?.element ?? null)) return true;
+ return this.parsedRows.some((row) => this.rowIsSaving(row.element));
+ }
+
  private emitRowEvent(name: string, detail: Record<string, unknown>) {
  this.dispatchEvent(new CustomEvent(name, { bubbles: true, composed: true, detail }));
  }
@@ -669,7 +735,7 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
   * in which order the two things happen.
   */
  private handleRowAction(row: ParsedRow, actionEl: Element, isDraft = false) {
- if (this.disabled) return;
+ if (this.disabled || this.rowIsSaving(row.element)) return;
 
  const action = (actionEl.getAttribute('action') ||'').trim();
 
@@ -680,10 +746,12 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
  switch (action) {
  case'save':
  this.emitRowEvent('save', { key: row.key, isNew: true });
- this.closeDraft();
+ if (this.keepsOpen(row.element)) this.armSave(`new:${row.key}`, row.element);
+ else this.closeDraft();
  break;
  case'cancel':
  this.emitRowEvent('cancel', { key: row.key, isNew: true });
+ this.dropSave(`new:${row.key}`);
  this.closeDraft();
  break;
  default:
@@ -702,10 +770,12 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
  break;
  case'save':
  this.emitRowEvent('save', detail);
- this.closeRowEditing(row.key);
+ if (this.keepsOpen(row.element)) this.armSave(`row:${row.key}`, row.element);
+ else this.closeRowEditing(row.key);
  break;
  case'cancel':
  this.emitRowEvent('cancel', detail);
+ this.dropSave(`row:${row.key}`);
  this.closeRowEditing(row.key);
  break;
  case'delete':
@@ -1210,6 +1280,7 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
  class="${cn(this.getRowClasses(row.index, isSelected), isDraft ?'ml-table-draft-row' :'', row.element.getAttribute('data-class') ||'')}"
  role="row"
  data-row-key=${row.key}
+ aria-busy=${this.rowIsSaving(row.element) ? 'true' : 'false'}
  tabindex="0"
  @click=${isDraft ? nothing : (e: Event) => this.handleRowClick(row.index, e)}
  @focus=${isDraft ? nothing : () => (this.focusedRowIndex = row.index)}
@@ -1251,6 +1322,7 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
  // The draft is always editing, so the `when` inference works with no change at all: the `edit`
  // actions show and the `view` ones stay hidden.
  const editing = isDraft ? true : this.isRowEditing(row.key);
+ const saving = this.rowIsSaving(row.element);
 
  return html`
  <td class="${this.getCellClasses()} ml-table-actions" role="cell">
@@ -1259,6 +1331,8 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
  (actionEl) => html`
  <span
  class="${cn('ml-table-action', this.isActionVisible(actionEl, editing) ?'' :'ml-row-action-hidden', actionEl.getAttribute('data-class') ||'')}"
+ style=${saving ? 'pointer-events: none' : nothing}
+ aria-disabled=${saving ? 'true' : 'false'}
  data-ml-table-control
  @click=${() => this.handleRowAction(row, actionEl, isDraft)}
  >
@@ -1541,6 +1615,7 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
  return html`
  <div
  class="${cn('overflow-hidden rounded-lg border ml-border ml-surface-bg', this.resizingKey ?'ml-table-resizing' :'', this.cssClass)}"
+ aria-busy=${this.anyRowSaving() ? 'true' : 'false'}
  @keydown=${this.handleKeyDown}
  >
  <div class="overflow-x-auto">
