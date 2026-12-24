@@ -6,6 +6,45 @@ import { MoleculeAuraElement } from '/_102033_/l2/moleculeBase.js';
 import { cellSortKey, compareSortKeys } from '/_102033_/l2/shared/molecules/tableSort.js';
 import { cn } from '/_102033_/l2/shared/molecules/cn.js';
 
+/// **collab_i18n_start**
+const message_en = {
+  loading: 'Loading…',
+  empty: 'No records found',
+  selectAll: 'Select all rows',
+  selectRow: 'Select row',
+  pagination: 'Table pagination',
+  previous: 'Previous',
+  next: 'Next',
+  page: 'Page',
+  of: 'of',
+  actions: 'Actions',
+  recordTable: 'Record table',
+  recordDetails: 'Record details',
+  back: 'Back to records',
+};
+
+type MessageType = typeof message_en;
+
+const messages: Record<string, MessageType> = {
+  en: message_en,
+  pt: {
+    loading: 'Carregando…',
+    empty: 'Nenhum registro encontrado',
+    selectAll: 'Selecionar todas as linhas',
+    selectRow: 'Selecionar linha',
+    pagination: 'Paginação da tabela',
+    previous: 'Anterior',
+    next: 'Próximo',
+    page: 'Página',
+    of: 'de',
+    actions: 'Ações',
+    recordTable: 'Tabela de registros',
+    recordDetails: 'Detalhes do registro',
+    back: 'Voltar aos registros',
+  },
+};
+/// **collab_i18n_end**
+
 // =============================================================================
 // RECORD FORM TABLE MOLECULE
 // =============================================================================
@@ -38,6 +77,7 @@ export class GroupViewTableMlRecordFormTableMolecule extends MoleculeAuraElement
   @state() private sortKey: string | null = null;
   @state() private sortDirection = 'asc';
   @state() private openKey: string | null = null;
+  private msg: MessageType = messages.en;
   @state() private privateEditingKey: string | null = null;
   @state() private draftOpen = false;
 
@@ -195,7 +235,7 @@ export class GroupViewTableMlRecordFormTableMolecule extends MoleculeAuraElement
     const key = isNew ? (row.getAttribute('key') || 'new') : this.rowIdentity(row, index);
     const actions = this.rowActions(row);
     const editing = isNew || this.isRowEditing(key);
-    return html`<tr data-row-index="${index}" data-row-key="${key}" role="row" tabindex="0" class="${['ml-table-row', editing ? 'ml-row-editing' : '', isNew ? 'ml-draft-row' : '', this.selected().has(index) ? 'ml-row-selected' : '', row.getAttribute('data-class') || ''].filter(Boolean).join(' ')}" @click=${(e: Event) => this.handleRowClick(e, index)} @keydown=${(e: KeyboardEvent) => this.handleRowKey(e, index)}>${this.selectable && !isNew ? html`<td role="cell" data-ml-selection class="p-3"><input type="checkbox" aria-label="Select row ${index + 1}" .checked=${this.selected().has(index)} ?disabled=${this.disabled} @change=${(e: Event) => { e.stopPropagation(); this.handleSelection(index, (e.target as HTMLInputElement).checked); }} @input=${(e: Event) => e.stopPropagation()} /></td>` : nothing}${this.renderCells(row, index, isNew)}${actions.length ? html`<td role="cell" class="p-3 ml-actions-column"><div class="inline-flex flex-wrap items-center gap-2">${actions.map((a, i) => this.renderAction(a, key, isNew, i))}</div></td>` : nothing}</tr>`;
+    return html`<tr data-row-index="${index}" data-row-key="${key}" role="row" tabindex="0" class="${['ml-table-row', editing ? 'ml-row-editing' : '', isNew ? 'ml-draft-row' : '', this.selected().has(index) ? 'ml-row-selected' : '', row.getAttribute('data-class') || ''].filter(Boolean).join(' ')}" @click=${(e: Event) => this.handleRowClick(e, index)} @keydown=${(e: KeyboardEvent) => this.handleRowKey(e, index)}>${this.selectable && !isNew ? html`<td role="cell" data-ml-selection class="p-3"><input type="checkbox" aria-label="${this.msg.selectRow} ${index + 1}" .checked=${this.selected().has(index)} ?disabled=${this.disabled} @change=${(e: Event) => { e.stopPropagation(); this.handleSelection(index, (e.target as HTMLInputElement).checked); }} @input=${(e: Event) => e.stopPropagation()} /></td>` : nothing}${this.renderCells(row, index, isNew)}${actions.length ? html`<td role="cell" class="p-3 ml-actions-column"><div class="inline-flex flex-wrap items-center gap-2">${actions.map((a, i) => this.renderAction(a, key, isNew, i))}</div></td>` : nothing}</tr>`;
   }
   private renderList(): TemplateResult {
     const rows = this.displayRows();
@@ -204,7 +244,7 @@ export class GroupViewTableMlRecordFormTableMolecule extends MoleculeAuraElement
     const all = rows.length > 0 && rows.every(r => selected.has(r.index));
     const footer = this.getLiveSlot('TableFooter');
     const newAction = footer ? Array.from(footer.querySelectorAll(':scope > RowAction')).find(a => this.actionName(a) === 'new') : undefined;
-    return html`<div class="${cn('flex w-full flex-col gap-3', this.fitHeight ? 'h-full' : '', this.disabled ? 'ml-disabled' : '', this.cssClass)}" aria-busy=${this.loading ? 'true' : 'false'}>${this.hasSlot('TableCaption') ? html`<div class="${cn('text-lg font-semibold ml-label', this.getSlotClass('TableCaption'))}">${this.renderLiveSlot('TableCaption')}</div>` : nothing}${this.error ? html`<div role="alert" class="ml-error-text">${this.error}</div>` : nothing}${this.loading ? html`<div class="${cn('p-4 ml-skeleton', this.getSlotClass('Loading'))}" role="status">${this.hasSlot('Loading') ? this.renderLiveSlot('Loading') : 'Loading…'}</div>` : rows.length === 0 ? html`<div class="${cn('p-4 ml-text-muted', this.getSlotClass('Empty'))}" role="status">${this.hasSlot('Empty') ? this.renderLiveSlot('Empty') : 'No records found'}</div>` : html`<div class="w-full overflow-auto ${this.fitHeight ? 'h-full' : ''}"><table role="table" class="w-full ml-surface-bg ml-border"><caption class="sr-only">Record table</caption><thead role="rowgroup" class="${this.getSlotClass('TableHeader')}"><tr role="row" class="${this.getLiveSlot('TableHeader')?.querySelector(':scope > TableRow')?.getAttribute('data-class') || ''}">${this.selectable ? html`<th role="columnheader" class="p-3"><input type="checkbox" aria-label="Select all rows" .checked=${all} ?disabled=${this.disabled} @change=${(e: Event) => { e.stopPropagation(); this.handleSelectAll((e.target as HTMLInputElement).checked); }} @input=${(e: Event) => e.stopPropagation()} /></th>` : nothing}${heads.map((h, i) => { const active = this.sortKey === h.getAttribute('key'); return html`<th role="columnheader" tabindex="${h.hasAttribute('sortable') && !this.disabled ? 0 : -1}" aria-sort=${h.hasAttribute('sortable') ? active ? this.sortDirection === 'asc' ? 'ascending' : 'descending' : 'none' : nothing} class="${cn('p-3 text-left ml-table-head', h.getAttribute('data-class') || '')}" @click=${() => this.handleSort(h)} @keydown=${(e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.handleSort(h); } }}>${this.renderLiveSlotFrom(h)}${active ? html`<span aria-hidden="true" class="ml-sort-indicator">${this.sortDirection === 'asc' ? '↑' : '↓'}</span>` : nothing}</th>`; })}${this.hasRowActions() ? html`<th role="columnheader" class="p-3 ml-actions-column">Actions</th>` : nothing}</tr></thead><tbody role="rowgroup" class="${this.getSlotClass('TableBody')}">${rows.map(r => this.renderTableRow(r.row, r.index))}${this.draftOpen && this.newRow() ? this.renderTableRow(this.newRow()!, -1, true) : nothing}</tbody></table></div>`}${footer ? html`<div class="${cn('flex items-center justify-between gap-3 p-2 ml-table-footer', this.getSlotClass('TableFooter'))}"><div>${newAction ? this.renderAction(newAction, 'new', false, 0) : nothing}</div><nav role="navigation" aria-label="Table pagination" class="inline-flex items-center gap-2"><button class="ml-pagination-button" ?disabled=${this.disabled || Number(this.page) <= 1} @click=${() => this.handlePage(Number(this.page) - 1)}>Previous</button><span class="ml-text-muted" aria-live="polite">Page ${Number(this.page)} of ${this.totalPages()}</span><button class="ml-pagination-button" ?disabled=${this.disabled || Number(this.page) >= this.totalPages()} @click=${() => this.handlePage(Number(this.page) + 1)}>Next</button></nav></div>` : nothing}</div>`;
+    return html`<div class="${cn('flex w-full flex-col gap-3', this.fitHeight ? 'h-full' : '', this.disabled ? 'ml-disabled' : '', this.cssClass)}" aria-busy=${this.loading ? 'true' : 'false'}>${this.hasSlot('TableCaption') ? html`<div class="${cn('text-lg font-semibold ml-label', this.getSlotClass('TableCaption'))}">${this.renderLiveSlot('TableCaption')}</div>` : nothing}${this.error ? html`<div role="alert" class="ml-error-text">${this.error}</div>` : nothing}${this.loading ? html`<div class="${cn('p-4 ml-skeleton', this.getSlotClass('Loading'))}" role="status">${this.hasSlot('Loading') ? this.renderLiveSlot('Loading') : this.msg.loading}</div>` : rows.length === 0 ? html`<div class="${cn('p-4 ml-text-muted', this.getSlotClass('Empty'))}" role="status">${this.hasSlot('Empty') ? this.renderLiveSlot('Empty') : this.msg.empty}</div>` : html`<div class="w-full overflow-auto ${this.fitHeight ? 'h-full' : ''}"><table role="table" class="w-full ml-surface-bg ml-border"><caption class="sr-only">${this.msg.recordTable}</caption><thead role="rowgroup" class="${this.getSlotClass('TableHeader')}"><tr role="row" class="${this.getLiveSlot('TableHeader')?.querySelector(':scope > TableRow')?.getAttribute('data-class') || ''}">${this.selectable ? html`<th role="columnheader" class="p-3"><input type="checkbox" aria-label="${this.msg.selectAll}" .checked=${all} ?disabled=${this.disabled} @change=${(e: Event) => { e.stopPropagation(); this.handleSelectAll((e.target as HTMLInputElement).checked); }} @input=${(e: Event) => e.stopPropagation()} /></th>` : nothing}${heads.map((h, i) => { const active = this.sortKey === h.getAttribute('key'); return html`<th role="columnheader" tabindex="${h.hasAttribute('sortable') && !this.disabled ? 0 : -1}" aria-sort=${h.hasAttribute('sortable') ? active ? this.sortDirection === 'asc' ? 'ascending' : 'descending' : 'none' : nothing} class="${cn('p-3 text-left ml-table-head', h.getAttribute('data-class') || '')}" @click=${() => this.handleSort(h)} @keydown=${(e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.handleSort(h); } }}>${this.renderLiveSlotFrom(h)}${active ? html`<span aria-hidden="true" class="ml-sort-indicator">${this.sortDirection === 'asc' ? '↑' : '↓'}</span>` : nothing}</th>`; })}${this.hasRowActions() ? html`<th role="columnheader" class="p-3 ml-actions-column">${this.msg.actions}</th>` : nothing}</tr></thead><tbody role="rowgroup" class="${this.getSlotClass('TableBody')}">${rows.map(r => this.renderTableRow(r.row, r.index))}${this.draftOpen && this.newRow() ? this.renderTableRow(this.newRow()!, -1, true) : nothing}</tbody></table></div>`}${footer ? html`<div class="${cn('flex items-center justify-between gap-3 p-2 ml-table-footer', this.getSlotClass('TableFooter'))}"><div>${newAction ? this.renderAction(newAction, 'new', false, 0) : nothing}</div><nav role="navigation" aria-label="${this.msg.pagination}" class="inline-flex items-center gap-2"><button class="ml-pagination-button" ?disabled=${this.disabled || Number(this.page) <= 1} @click=${() => this.handlePage(Number(this.page) - 1)}>${this.msg.previous}</button><span class="ml-text-muted" aria-live="polite">${this.msg.page} ${Number(this.page)} ${this.msg.of} ${this.totalPages()}</span><button class="ml-pagination-button" ?disabled=${this.disabled || Number(this.page) >= this.totalPages()} @click=${() => this.handlePage(Number(this.page) + 1)}>${this.msg.next}</button></nav></div>` : nothing}</div>`;
   }
   private renderDetail(): TemplateResult {
     const rows = this.bodyRows();
@@ -214,7 +254,7 @@ export class GroupViewTableMlRecordFormTableMolecule extends MoleculeAuraElement
     if (!row || !detail) return this.renderList();
     const key = this.rowIdentity(row, index);
     const actions = this.rowActions(row);
-    return html`<section data-row-key="${key}" class="${cn('flex w-full flex-col gap-4 p-4 ml-record-detail', this.isRowEditing(key) ? 'ml-detail-editing' : 'ml-detail-viewing', this.cssClass)}" aria-label=${detail.getAttribute('label') || 'Record details'}><div class="flex items-center justify-between gap-3"><button class="inline-flex items-center gap-2 px-3 py-2 transition ml-back-button" @click=${this.handleBack} ?disabled=${this.disabled}>Back to records</button><div class="inline-flex flex-wrap items-center gap-2">${actions.map((a, i) => this.renderAction(a, key, false, i))}</div></div><div class="${cn('w-full ml-detail-content', detail.getAttribute('data-class') || '')}">${this.renderLiveSlotFrom(detail)}</div></section>`;
+    return html`<section data-row-key="${key}" class="${cn('flex w-full flex-col gap-4 p-4 ml-record-detail', this.isRowEditing(key) ? 'ml-detail-editing' : 'ml-detail-viewing', this.cssClass)}" aria-label=${detail.getAttribute('label') || this.msg.recordDetails}><div class="flex items-center justify-between gap-3"><button class="inline-flex items-center gap-2 px-3 py-2 transition ml-back-button" @click=${this.handleBack} ?disabled=${this.disabled}>${this.msg.back}</button><div class="inline-flex flex-wrap items-center gap-2">${actions.map((a, i) => this.renderAction(a, key, false, i))}</div></div><div class="${cn('w-full ml-detail-content', detail.getAttribute('data-class') || '')}">${this.renderLiveSlotFrom(detail)}</div></section>`;
   }
 
   // ===========================================================================
@@ -260,6 +300,7 @@ export class GroupViewTableMlRecordFormTableMolecule extends MoleculeAuraElement
   updated(): void { this.propagateEditing(); }
 
   render(): TemplateResult {
+    this.msg = messages[this.getMessageKey(messages)];
     return this.openKey ? this.renderDetail() : this.renderList();
   }
 }

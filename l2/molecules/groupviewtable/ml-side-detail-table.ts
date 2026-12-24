@@ -7,6 +7,47 @@ import { MoleculeAuraElement } from '/_102033_/l2/moleculeBase.js';
 import { cellSortKey, compareSortKeys } from '/_102033_/l2/shared/molecules/tableSort.js';
 import { cn } from '/_102033_/l2/shared/molecules/cn.js';
 
+/// **collab_i18n_start**
+const message_en = {
+  loading: 'Loading...',
+  empty: 'No records found.',
+  selectAll: 'Select all rows',
+  selectRow: 'Select row',
+  pagination: 'Table pagination',
+  previous: 'Previous',
+  next: 'Next',
+  page: 'Page',
+  of: 'of',
+  groupTable: 'Group table',
+  recordDetail: 'Record detail',
+  closeDetail: 'Close detail',
+  close: 'Close',
+  noDetail: 'No detail available.',
+};
+
+type MessageType = typeof message_en;
+
+const messages: Record<string, MessageType> = {
+  en: message_en,
+  pt: {
+    loading: 'Carregando...',
+    empty: 'Nenhum registro encontrado.',
+    selectAll: 'Selecionar todas as linhas',
+    selectRow: 'Selecionar linha',
+    pagination: 'Paginação da tabela',
+    previous: 'Anterior',
+    next: 'Próximo',
+    page: 'Página',
+    of: 'de',
+    groupTable: 'Tabela do grupo',
+    recordDetail: 'Detalhe do registro',
+    closeDetail: 'Fechar detalhe',
+    close: 'Fechar',
+    noDetail: 'Nenhum detalhe disponível.',
+  },
+};
+/// **collab_i18n_end**
+
 @customElement('groupviewtable--ml-side-detail-table')
 export class DetailPanelTableMolecule extends MoleculeAuraElement {
   // ===========================================================================
@@ -38,6 +79,7 @@ export class DetailPanelTableMolecule extends MoleculeAuraElement {
   // ===========================================================================
   @state() private sortKey: string | null = null;
   @state() private sortDirection = 'asc';
+  private msg: MessageType = messages.en;
   @state() private openRow: Element | null = null;
 
   // ===========================================================================
@@ -213,7 +255,7 @@ export class DetailPanelTableMolecule extends MoleculeAuraElement {
     const allSelected = rows.length > 0 && rows.every((_, index) => selected.has(index));
     return html`<thead class="${cn('ml-table-header', this.getSlotClass('TableHeader'))}"><tr role="row" class="${this.getLiveSlot('TableHeader')?.querySelector(':scope > TableRow')?.getAttribute('data-class') || ''}">
       ${this.selectable ? html`<th role="columnheader" class="p-2"><input type="checkbox"
-        .checked=${allSelected} aria-label="Select all rows" ?disabled=${this.disabled}
+        .checked=${allSelected} aria-label="${this.msg.selectAll}" ?disabled=${this.disabled}
         @input=${(event: Event) => event.stopPropagation()}
         @change=${(event: Event) => { event.stopPropagation(); this.toggleAll(rows); }}></th>` : nothing}
       ${heads.map((head) => {
@@ -240,7 +282,7 @@ export class DetailPanelTableMolecule extends MoleculeAuraElement {
         @click=${(event: Event) => this.handleRowClick(row, index, event)}
         @keydown=${(event: KeyboardEvent) => this.handleRowKey(row, index, event)}>
         ${this.selectable ? html`<td role="cell" class="p-2"><input type="checkbox" .checked=${selected.has(index)}
-          aria-label="Select row ${index + 1}" ?disabled=${this.disabled}
+          aria-label="${this.msg.selectRow} ${index + 1}" ?disabled=${this.disabled}
           @input=${(event: Event) => event.stopPropagation()}
           @change=${(event: Event) => { event.stopPropagation(); this.toggleSelection(index); }}></td>` : nothing}
         ${this.rowCells(row).map((cell) => html`<td role="cell" class="${cn('p-3 text-sm ml-text', cell.getAttribute('data-class') || '')}">${this.renderLiveSlotFrom(cell)}</td>`)}
@@ -257,22 +299,22 @@ export class DetailPanelTableMolecule extends MoleculeAuraElement {
   private renderPagination(pages: number): TemplateResult {
     if (pages <= 1) return html``;
     const current = Math.min(Math.max(1, Number(this.page) || 1), pages);
-    return html`<nav role="navigation" aria-label="Table pagination" class="ml-table-pagination inline-flex items-center gap-2 p-3">
-      <button class="ml-pagination-button px-3 py-2 text-sm" ?disabled=${this.disabled || current <= 1} @click=${() => this.handlePage(current - 1)}>Previous</button>
-      <span class="ml-text-muted text-sm">Page ${current} of ${pages}</span>
-      <button class="ml-pagination-button px-3 py-2 text-sm" ?disabled=${this.disabled || current >= pages} @click=${() => this.handlePage(current + 1)}>Next</button>
+    return html`<nav role="navigation" aria-label="${this.msg.pagination}" class="ml-table-pagination inline-flex items-center gap-2 p-3">
+      <button class="ml-pagination-button px-3 py-2 text-sm" ?disabled=${this.disabled || current <= 1} @click=${() => this.handlePage(current - 1)}>${this.msg.previous}</button>
+      <span class="ml-text-muted text-sm">${this.msg.page} ${current} ${this.msg.of} ${pages}</span>
+      <button class="ml-pagination-button px-3 py-2 text-sm" ?disabled=${this.disabled || current >= pages} @click=${() => this.handlePage(current + 1)}>${this.msg.next}</button>
     </nav>`;
   }
 
   private renderDetail(): TemplateResult {
     if (!this.openRow) return html``;
     const detail = this.rowDetail(this.openRow);
-    const label = detail?.getAttribute('label') || 'Record detail';
+    const label = detail?.getAttribute('label') || this.msg.recordDetail;
     return html`<aside class="ml-detail-panel ml-surface-bg p-4" aria-label="${label}">
       <div class="flex items-center justify-between gap-2"><span class="ml-label text-sm">${label}</span>
-        <button class="ml-detail-close px-3 py-2 text-sm" aria-label="Close detail" ?disabled=${this.disabled} @click=${this.handleClose}>Close</button>
+        <button class="ml-detail-close px-3 py-2 text-sm" aria-label="${this.msg.closeDetail}" ?disabled=${this.disabled} @click=${this.handleClose}>${this.msg.close}</button>
       </div>
-      <div class="${cn('ml-detail-content mt-4', detail?.getAttribute('data-class') || '')}">${detail ? this.renderLiveSlotFrom(detail) : html`<p class="ml-text-muted">No detail available.</p>`}</div>
+      <div class="${cn('ml-detail-content mt-4', detail?.getAttribute('data-class') || '')}">${detail ? this.renderLiveSlotFrom(detail) : html`<p class="ml-text-muted">${this.msg.noDetail}</p>`}</div>
     </aside>`;
   }
 
@@ -280,19 +322,20 @@ export class DetailPanelTableMolecule extends MoleculeAuraElement {
   // RENDER
   // ===========================================================================
   render(): TemplateResult {
+    this.msg = messages[this.getMessageKey(messages)];
     const rows = this.bodyRows();
     const layout = ['ml-table-layout flex w-full gap-4', this.fitHeight ? 'ml-fit-height' : '', this.openRow ? 'ml-detail-open' : '', this.disabled ? 'ml-disabled' : ''].filter(Boolean).join(' ');
     if (this.loading) {
-      return html`<div class="${layout}"><section class="ml-table-region min-w-0 flex-1"><div class="${cn('ml-loading p-4 ml-skeleton', this.getSlotClass('Loading'))}">${this.hasSlot('Loading') ? this.renderLiveSlot('Loading') : 'Loading...'}</div></section>${this.renderDetail()}</div>`;
+      return html`<div class="${layout}"><section class="ml-table-region min-w-0 flex-1"><div class="${cn('ml-loading p-4 ml-skeleton', this.getSlotClass('Loading'))}">${this.hasSlot('Loading') ? this.renderLiveSlot('Loading') : this.msg.loading}</div></section>${this.renderDetail()}</div>`;
     }
 
     const tableContent = rows.length === 0
-      ? html`<div class="${cn('ml-empty p-4 ml-text-muted', this.getSlotClass('Empty'))}">${this.hasSlot('Empty') ? this.renderLiveSlot('Empty') : 'No records found.'}</div>`
-      : html`<div class="ml-table-scroll"><table role="table" class="ml-table w-full border" aria-label="Group table">
+      ? html`<div class="${cn('ml-empty p-4 ml-text-muted', this.getSlotClass('Empty'))}">${this.hasSlot('Empty') ? this.renderLiveSlot('Empty') : this.msg.empty}</div>`
+      : html`<div class="ml-table-scroll"><table role="table" class="ml-table w-full border" aria-label="${this.msg.groupTable}">
           ${this.renderHeader(this.headerCells(), rows)}${this.renderBody(rows)}${this.renderFooter()}
         </table></div>${this.renderPagination(this.totalPages(rows.length))}`;
 
-    return html`<div class="${layout}"><section class="ml-table-region min-w-0 flex-1" aria-label="Group table">
+    return html`<div class="${layout}"><section class="ml-table-region min-w-0 flex-1" aria-label="${this.msg.groupTable}">
       ${this.hasSlot('TableCaption') ? html`<div class="${cn('ml-caption p-3 text-sm ml-label', this.getSlotClass('TableCaption'))}">${this.renderLiveSlot('TableCaption')}</div>` : nothing}
       ${this.error ? html`<div role="alert" class="ml-error-text p-3 text-sm">${unsafeHTML(String(this.error))}</div>` : nothing}
       ${tableContent}
