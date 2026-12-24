@@ -4,7 +4,7 @@
       <h1 class="text-3xl font-semibold text-slate-800 dark:text-slate-100 mb-2">Inline Edit Table</h1>
       <span class="inline-block px-3 py-1 bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300 rounded-full text-sm font-medium">group view table</span>
     </header>
-    <aura--molecules--playground--widget-playground-state-102020 state='{"playground":{"basic":{"selectable":false,"value":""},"selectable":{"selectable":true,"value":"0,2"},"inline":{"isEditing":true,"selectable":true,"value":1},"paginated":{"page":2,"pageSize":3,"totalItems":9},"loading":{"loading":true,"selectable":true},"empty":{"disabled":true,"error":"You do not have permission to view this table."},"rowactions":{"disabled":false},"newrecord":{"disabled":false},"internalpage":{"page":1,"pageSize":3},"columns":{"disabled":false}}}'>
+    <aura--molecules--playground--widget-playground-state-102020 state='{"playground":{"basic":{"selectable":false,"value":""},"selectable":{"selectable":true,"value":"0,2"},"inline":{"isEditing":true,"selectable":true,"value":1},"paginated":{"page":2,"pageSize":3,"totalItems":9},"loading":{"loading":true,"selectable":true},"empty":{"disabled":true,"error":"You do not have permission to view this table."},"rowactions":{"disabled":false},"newrecord":{"disabled":false},"internalpage":{"page":1,"pageSize":3},"columns":{"disabled":false},"savestatus":{"status":"error"}}}'>
     </aura--molecules--playground--widget-playground-state-102020>
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
       <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
@@ -828,6 +828,59 @@
                       <TableCell>Marcos Lima</TableCell>
                       <TableCell>Frontend Engineer</TableCell>
                       <TableCell>Recife</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </groupviewtable--ml-inline-edit-table>
+              </template>
+            </aura--molecules--playground--widget-playground-state-preview-code-102020>
+          </div>
+        </details>
+      </article>
+      <article class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6">
+        <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-4">Save status</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">Edit the row and save. With save-status at error the row stays open. Set it to loading, then to success, and the row closes. Success without a loading step does not close it.</p>
+        <demo id="demo-savestatus">
+          <groupviewtable--ml-inline-edit-table>
+            <TableCaption>Save waits for loading, then success</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead key="name">Name</TableHead>
+                <TableHead key="role">Role</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow key="s1" save-status="{{playground.savestatus.status}}">
+                <TableCell><groupentertext--ml-enter-text value="Ana Ruiz"></groupentertext--ml-enter-text></TableCell>
+                <TableCell><groupentertext--ml-enter-text value="Product Designer"></groupentertext--ml-enter-text></TableCell>
+                <RowActions><RowAction action="edit"><grouptriggeraction--ml-button-standard size="xs" data-variant="secondary"><Label>Edit</Label></grouptriggeraction--ml-button-standard></RowAction><RowAction action="save"><grouptriggeraction--ml-button-standard size="xs" data-variant="primary"><Label>Save</Label></grouptriggeraction--ml-button-standard></RowAction><RowAction action="cancel"><grouptriggeraction--ml-button-standard size="xs" data-variant="ghost"><Label>Cancel</Label></grouptriggeraction--ml-button-standard></RowAction></RowActions>
+              </TableRow>
+            </TableBody>
+          </groupviewtable--ml-inline-edit-table>
+        </demo>
+        <details class="mt-4">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">Properties</summary>
+          <div class="mt-2 p-4 border border-slate-200 dark:border-slate-700 rounded-lg dark:bg-slate-900">
+            <aura--molecules--playground--widget-playground-state-text-102020 label="save-status" value="{{playground.savestatus.status}}"></aura--molecules--playground--widget-playground-state-text-102020>
+          </div>
+        </details>
+        <details class="mt-2">
+          <summary class="cursor-pointer text-sm font-medium text-slate-500 dark:text-slate-400">HTML</summary>
+          <div class="mt-2">
+            <aura--molecules--playground--widget-playground-state-preview-code-102020 target="demo-savestatus">
+              <template>
+                <groupviewtable--ml-inline-edit-table>
+                  <TableCaption>Save waits for loading, then success</TableCaption>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead key="name">Name</TableHead>
+                      <TableHead key="role">Role</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow key="s1" save-status="{{playground.savestatus.status}}">
+                      <TableCell><groupentertext--ml-enter-text value="Ana Ruiz"></groupentertext--ml-enter-text></TableCell>
+                      <TableCell><groupentertext--ml-enter-text value="Product Designer"></groupentertext--ml-enter-text></TableCell>
+                      <RowActions><RowAction action="edit"><grouptriggeraction--ml-button-standard size="xs" data-variant="secondary"><Label>Edit</Label></grouptriggeraction--ml-button-standard></RowAction><RowAction action="save"><grouptriggeraction--ml-button-standard size="xs" data-variant="primary"><Label>Save</Label></grouptriggeraction--ml-button-standard></RowAction><RowAction action="cancel"><grouptriggeraction--ml-button-standard size="xs" data-variant="ghost"><Label>Cancel</Label></grouptriggeraction--ml-button-standard></RowAction></RowActions>
                     </TableRow>
                   </TableBody>
                 </groupviewtable--ml-inline-edit-table>
