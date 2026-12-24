@@ -199,6 +199,7 @@ groupviewtable--ml-record-form-table {
 
   .ml-detail-title {
     min-width: 0;
+    font-weight: 600;
     overflow-wrap: anywhere;
   }
 
@@ -273,6 +274,10 @@ groupviewtable--ml-record-form-table {
 
     tbody td:last-child {
       border-bottom: 0;
+    }
+
+    .ml-table-row:last-child > td:not(:last-child) {
+      border-bottom: var(--ml-border-width, 1px) var(--ml-border-style, solid) var(--border-default, #e2e8f0);
     }
 
     tbody td.ml-select-cell {
