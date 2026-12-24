@@ -377,3 +377,97 @@ test('a narrow row is a card and the typed value stays when the width changes', 
   }
 });
 
+test('a field label inside a cell is hidden once and keeps its accessible name', async (context) => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
+  const playwrightPath = path.join(root, 'tools/browser/node_modules/playwright/index.mjs');
+  if (!existsSync(playwrightPath)) {
+    context.skip('Local Playwright is not installed');
+    return;
+  }
+  const { chromium } = await import(pathToFileURL(playwrightPath).href);
+  if (!existsSync(chromium.executablePath())) {
+    context.skip('Local Chromium is not installed');
+    return;
+  }
+  const lessPath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'ml-inline-edit-table.less');
+  const css = (await less.render(readFileSync(lessPath, 'utf8'), { filename: lessPath })).css;
+  const result = await build({
+    stdin: {
+      contents: `
+        import '/_102040_/l2/molecules/groupviewtable/ml-inline-edit-table.ts';
+        const head = '<TableHeader><TableRow><TableHead key="name">Nome</TableHead></TableRow></TableHeader>';
+        const row = '<TableRow key="a"><TableCell><label class="ml-label" for="nome-a">Nome</label><input id="nome-a" class="nome" value="Alpha"><div id="ativo-label" class="ml-label">Ativo</div><span class="ml-label">Plano</span></TableCell></TableRow>';
+        window.mount = () => {
+          const host = document.createElement('div');
+          document.body.replaceChildren(host);
+          const el = document.createElement('groupviewtable--ml-inline-edit-table');
+          el.innerHTML = head + '<TableBody>' + row + '</TableBody>';
+          host.append(el);
+        };
+        window.measure = () => {
+          const host = document.querySelector('groupviewtable--ml-inline-edit-table');
+          const field = host.querySelector('td label.ml-label');
+          const input = host.querySelector('input.nome');
+          const cell = input.closest('td');
+          const shown = (el) => {
+            if (!el) return false;
+            const style = getComputedStyle(el);
+            if (style.display === 'none' || style.visibility === 'hidden') return false;
+            const rect = el.getBoundingClientRect();
+            return rect.width > 2 && rect.height > 2;
+          };
+          const names = Array.from(host.querySelectorAll('th, .ml-card-label')).filter(shown).map((el) => (el.textContent || '').trim()).filter((text) => text === 'Nome');
+          const fieldRect = field.getBoundingClientRect();
+          return {
+            others: Array.from(host.querySelectorAll('td div.ml-label[id], td span.ml-label:not(.ml-card-label)')).filter(shown).length,
+            once: names.length,
+            hidden: !shown(field),
+            gap: Math.round(input.getBoundingClientRect().top - cell.getBoundingClientRect().top),
+            box: Math.round(fieldRect.width * fieldRect.height),
+            name: input.labels && input.labels[0] ? input.labels[0].textContent : '',
+          };
+        };
+      `,
+      resolveDir: root,
+      loader: 'ts',
+    },
+    bundle: true,
+    write: false,
+    format: 'iife',
+    platform: 'browser',
+    tsconfigRaw: { compilerOptions: { experimentalDecorators: true, useDefineForClassFields: false } },
+    plugins: [{ name: 'project aliases', setup(plugin) {
+      plugin.onResolve({ filter: /^\/_\d+_\// }, args => ({
+        path: (() => {
+          const file = path.join(root, `mls-${args.path.slice(2, 8)}`, args.path.slice(10));
+          const candidates = [file, file.replace(/\.js$/, '.ts'), `${file}.ts`];
+          return candidates.find((candidate) => existsSync(candidate)) ?? file;
+        })(),
+      }));
+    } }],
+  });
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto('about:blank');
+    await page.addStyleTag({ content: 'html,body{margin:0}' });
+    await page.addStyleTag({ content: css });
+    await page.addScriptTag({ content: result.outputFiles[0].text });
+    await page.evaluate(() => (window as any).mount());
+    for (const width of [900, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.waitForTimeout(50);
+      const read = await page.evaluate(() => (window as any).measure());
+      assert.equal(read.once, 1, `name ${width}`);
+      assert.equal(read.hidden, true, `hidden ${width}`);
+      assert.equal(read.others, 0, `div and span labels ${width}`);
+      assert.ok(read.gap < 24, `gap ${width} ${read.gap}`);
+      assert.ok(read.box <= 1, `box ${width} ${read.box}`);
+      assert.equal(read.name, 'Nome', `accessible ${width}`);
+    }
+    await page.close();
+  } finally {
+    await browser.close();
+  }
+});
+

@@ -637,6 +637,116 @@ test('a narrow list and form are cards, and a key born in a control stays there'
   }
 });
 
+test('a field label inside a cell is hidden once, and the form label stays', async (context) => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
+  const playwrightPath = path.join(root, 'tools/browser/node_modules/playwright/index.mjs');
+  if (!existsSync(playwrightPath)) {
+    context.skip('Local Playwright is not installed');
+    return;
+  }
+  const { chromium } = await import(pathToFileURL(playwrightPath).href);
+  if (!existsSync(chromium.executablePath())) {
+    context.skip('Local Chromium is not installed');
+    return;
+  }
+  const lessPath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'ml-record-form-table.less');
+  const css = (await less.render(readFileSync(lessPath, 'utf8'), { filename: lessPath })).css;
+  const result = await build({
+    stdin: {
+      contents: `
+        import '/_102040_/l2/molecules/groupviewtable/ml-record-form-table.ts';
+        const head = '<TableHeader><TableRow><TableHead key="name">Nome</TableHead></TableRow></TableHeader>';
+        const row = '<TableRow key="a"><TableCell><label class="ml-label" for="nome-a">Nome</label><input id="nome-a" class="nome" value="Alpha"><div id="ativo-label" class="ml-label">Ativo</div><span class="ml-label">Plano</span></TableCell><Detail label="Alpha nome"><label class="ml-label" for="ficha-a">Ficha</label><input id="ficha-a" class="ficha" value="Carla"></Detail><RowActions><RowAction action="open">Abrir</RowAction></RowActions></TableRow>';
+        window.mount = () => {
+          const host = document.createElement('div');
+          document.body.replaceChildren(host);
+          const el = document.createElement('groupviewtable--ml-record-form-table');
+          el.innerHTML = head + '<TableBody>' + row + '</TableBody>';
+          host.append(el);
+        };
+        window.openForm = () => {
+          const node = Array.from(document.querySelectorAll('[data-ml-action]')).find((el) => (el.textContent || '').includes('Abrir'));
+          node?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        };
+        window.measure = () => {
+          const host = document.querySelector('groupviewtable--ml-record-form-table');
+          const field = host.querySelector('td label.ml-label');
+          const input = host.querySelector('input.nome');
+          const formLabel = host.querySelector('.ml-detail-content label.ml-label');
+          const shown = (el) => {
+            if (!el) return false;
+            const style = getComputedStyle(el);
+            if (style.display === 'none' || style.visibility === 'hidden') return false;
+            const rect = el.getBoundingClientRect();
+            return rect.width > 2 && rect.height > 2;
+          };
+          const names = Array.from(host.querySelectorAll('th, .ml-card-label')).filter(shown).map((el) => (el.textContent || '').trim()).filter((text) => text === 'Nome');
+          const cell = input ? input.closest('td') : null;
+          const fieldRect = field ? field.getBoundingClientRect() : { width: 0, height: 0 };
+          return {
+            others: Array.from(host.querySelectorAll('td div.ml-label[id], td span.ml-label:not(.ml-card-label)')).filter(shown).length,
+            once: names.length,
+            hidden: field ? !shown(field) : true,
+            gap: input && cell ? Math.round(input.getBoundingClientRect().top - cell.getBoundingClientRect().top) : 0,
+            box: Math.round(fieldRect.width * fieldRect.height),
+            name: input && input.labels && input.labels[0] ? input.labels[0].textContent : '',
+            formShown: shown(formLabel),
+            formText: formLabel ? (formLabel.textContent || '').trim() : '',
+          };
+        };
+      `,
+      resolveDir: root,
+      loader: 'ts',
+    },
+    bundle: true,
+    write: false,
+    format: 'iife',
+    platform: 'browser',
+    tsconfigRaw: { compilerOptions: { experimentalDecorators: true, useDefineForClassFields: false } },
+    plugins: [{ name: 'project aliases', setup(plugin) {
+      plugin.onResolve({ filter: /^\/_\d+_\// }, args => ({
+        path: (() => {
+          const file = path.join(root, `mls-${args.path.slice(2, 8)}`, args.path.slice(10));
+          const candidates = [file, file.replace(/\.js$/, '.ts'), `${file}.ts`];
+          return candidates.find((candidate) => existsSync(candidate)) ?? file;
+        })(),
+      }));
+    } }],
+  });
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto('about:blank');
+    await page.addStyleTag({ content: 'html,body{margin:0}' });
+    await page.addStyleTag({ content: css });
+    await page.addScriptTag({ content: result.outputFiles[0].text });
+    await page.evaluate(() => (window as any).mount());
+    for (const width of [900, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.waitForTimeout(50);
+      const read = await page.evaluate(() => (window as any).measure());
+      assert.equal(read.once, 1, `name ${width}`);
+      assert.equal(read.hidden, true, `hidden ${width}`);
+      assert.equal(read.others, 0, `div and span labels ${width}`);
+      assert.ok(read.gap < 24, `gap ${width} ${read.gap}`);
+      assert.ok(read.box <= 1, `box ${width} ${read.box}`);
+      assert.equal(read.name, 'Nome', `accessible ${width}`);
+    }
+    await page.evaluate(() => (window as any).openForm());
+    await page.waitForTimeout(50);
+    for (const width of [900, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.waitForTimeout(50);
+      const form = await page.evaluate(() => (window as any).measure());
+      assert.equal(form.formShown, true, `form ${width}`);
+      assert.equal(form.formText, 'Ficha', `form text ${width}`);
+    }
+    await page.close();
+  } finally {
+    await browser.close();
+  }
+});
+
 test('every this.emit call names the event with a string literal', () => {
   const source = readFileSync(new URL('./ml-record-form-table.ts', import.meta.url), 'utf8');
   const calls = [...source.matchAll(/this\.emit\(/g)];

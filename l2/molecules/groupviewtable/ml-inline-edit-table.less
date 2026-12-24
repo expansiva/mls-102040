@@ -24,6 +24,22 @@ groupviewtable--ml-inline-edit-table {
     color: var(--text-strong, #1c1b1f);
   }
 
+  // The column header, or the card label on a narrow row, already names the field.
+  // The field's own label stays in the accessibility tree and leaves no gap.
+  td label.ml-label,
+  td div.ml-label[id],
+  td span.ml-label:not(.ml-card-label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .ml-helper {
     color: var(--text-muted, #49454f);
     font-family: var(--font-family-primary, system-ui, -apple-system, sans-serif);
