@@ -12,7 +12,7 @@ export const skill = `# Metadata
 - TagName: groupviewtable--ml-inline-edit-table
 
 # Objective
-Presents tabular records with per-row inline editing and a complete record workflow — edit, save, cancel, delete and create — driven by controls the page supplies. It owns the editing MODE and the placement and visibility of those controls; the page owns the VALUES. It also sorts, paginates, selects rows, and lets a user reorder and resize columns for the session.
+Table for keeping short records: creates and corrects each record on its own row, with save, cancel, delete and custom row actions such as retire or restore. The page supplies the values; it also sorts, paginates and selects rows.
 
 # Responsibilities
 - Presents the supplied \`TableCaption\`, \`TableHeader\`, \`TableBody\` and \`TableFooter\` in that order, with \`TableRow\` inside each section, \`TableHead\` as header cells and \`TableCell\` as data cells; displays a supplied \`error\` message below the table.

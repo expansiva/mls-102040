@@ -17,7 +17,7 @@ export const molecules = [
     { tag: 'groupselectmany--ml-multi-checkbox-list', layout: { selectMany: 'checkbox-list' }, defs: '/_102040_/l2/molecules/groupselectmany/ml-multi-checkbox-list.defs', module: '/_102040_/l2/molecules/groupselectmany/ml-multi-checkbox-list.js' },
     { tag: 'groupselectmany--ml-multi-select-dropdown', layout: { selectMany: 'dropdown' }, defs: '/_102040_/l2/molecules/groupselectmany/ml-multi-select-dropdown.defs', module: '/_102040_/l2/molecules/groupselectmany/ml-multi-select-dropdown.js' },
     { tag: 'groupselectmany--ml-popover-multi-select', layout: { selectMany: 'popover' }, defs: '/_102040_/l2/molecules/groupselectmany/ml-popover-multi-select.defs', module: '/_102040_/l2/molecules/groupselectmany/ml-popover-multi-select.js' },
-    { tag: 'groupselectmany--ml-table-multi-select', defs: null /* ⚠ no .defs.ts — outside the contract */, module: '/_102040_/l2/molecules/groupselectmany/ml-table-multi-select.js' },
+    { tag: 'groupselectmany--ml-table-multi-select', defs: '/_102040_/l2/molecules/groupselectmany/ml-table-multi-select.defs', module: '/_102040_/l2/molecules/groupselectmany/ml-table-multi-select.js' },
     { tag: 'groupselectmany--ml-tree-multi-select', layout: { selectMany: 'tree' }, defs: '/_102040_/l2/molecules/groupselectmany/ml-tree-multi-select.defs', module: '/_102040_/l2/molecules/groupselectmany/ml-tree-multi-select.js' },
     { tag: 'groupselectmany--ml-weekday-picker', layout: { selectMany: 'checkbox-list' }, defs: '/_102040_/l2/molecules/groupselectmany/ml-weekday-picker.defs', module: '/_102040_/l2/molecules/groupselectmany/ml-weekday-picker.js' },
 ];
@@ -73,7 +73,7 @@ Group objective: Allows the user to select one or more options from a list. Valu
   Import: \`import '/_102040_/l2/molecules/groupselectmany/ml-multi-select-dropdown.js';\`
 - **groupselectmany--ml-popover-multi-select** · selectMany: popover — Act as a compact multi-selection control that opens a floating panel when activated. It allows choosing multiple options without keeping the selection interface permanently visible, making it suitable for filter bars and space-constrained interfaces.
   Import: \`import '/_102040_/l2/molecules/groupselectmany/ml-popover-multi-select.js';\`
-- **groupselectmany--ml-table-multi-select** — ⚠ outside the contract: no .defs.ts (objective unavailable; read the molecule file before using it).
+- **groupselectmany--ml-table-multi-select** — Select several rows from a table whose columns compare each option. Each row has a checkbox, the header can select the visible rows, and the value is the comma-separated list of the selected item values. Optional search, min and max limits, and a read-only view of the chosen rows.
   Import: \`import '/_102040_/l2/molecules/groupselectmany/ml-table-multi-select.js';\`
 - **groupselectmany--ml-tree-multi-select** · selectMany: tree — Provide a hierarchical tree interface that allows users to select multiple nodes. Parent nodes can be expanded or collapsed. Selecting a parent selects all its descendants. The component supports searching to filter nodes and emits the selected node identifiers following the groupSelectMany contract.
   Import: \`import '/_102040_/l2/molecules/groupselectmany/ml-tree-multi-select.js';\`

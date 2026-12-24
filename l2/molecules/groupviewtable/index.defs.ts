@@ -34,12 +34,14 @@ export const scenarios = [
     { scenario: 'Leitura simples e com o mínimo de elementos visuais', recommended: ['groupviewtable--ml-data-table', 'groupviewtable--ml-data-table-minimal', 'groupviewtable--ml-responsive-table', 'groupviewtable--ml-view-table'] },
     { scenario: 'Seleção de várias linhas para ações em lote', recommended: ['groupviewtable--ml-advanced-data-table', 'groupviewtable--ml-lcrud-detail-grid'] },
     { scenario: 'Agrupar registros por uma dimensão', recommended: ['groupviewtable--ml-advanced-data-table', 'groupviewtable--ml-grouping-table', 'groupviewtable--ml-pivot-table'] },
-    { scenario: 'Editar valores diretamente na tabela', recommended: ['groupviewtable--ml-inline-edit-table', 'groupviewtable--ml-lcrud-detail-grid'] },
-    { scenario: 'Colunas móveis, redimensionáveis e ações de linha', recommended: ['groupviewtable--ml-lcrud-detail-grid'] },
+    { scenario: 'Editar valores diretamente na tabela', recommended: ['groupviewtable--ml-inline-edit-table'] },
+    { scenario: 'Colunas móveis, redimensionáveis e ações de linha', recommended: ['groupviewtable--ml-inline-edit-table'] },
     { scenario: 'Abrir detalhes somente quando necessário', recommended: ['groupviewtable--ml-lazy-record-detail-table', 'groupviewtable--ml-lcrud-detail-grid'] },
     { scenario: 'Análise cruzada de métricas e dimensões', recommended: ['groupviewtable--ml-grouping-table', 'groupviewtable--ml-pivot-table'] },
     { scenario: 'Exibir dados em telas estreitas ou móveis', recommended: ['groupviewtable--ml-responsive-data-table', 'groupviewtable--ml-responsive-table'] },
-    { scenario: 'Fluxo completo de criação, edição e exclusão', recommended: ['groupviewtable--ml-inline-edit-table', 'groupviewtable--ml-lcrud-detail-grid'] },
+    { scenario: 'Tela de configurações ou tabela base com poucos campos (até 4): incluir, corrigir e tirar de uso na própria linha', recommended: ['groupviewtable--ml-inline-edit-table'] },
+    { scenario: 'Cadastro com muitos campos: a lista abre a ficha do registro para incluir e corrigir', recommended: ['groupviewtable--ml-record-form-table'] },
+    { scenario: 'Consultar os detalhes de um registro ao lado da lista, sem incluir nem corrigir', recommended: ['groupviewtable--ml-side-detail-table'] },
 ];
 
 export const skill = `# groupViewTable — available molecules (mls-102040)
@@ -63,12 +65,14 @@ Group objective: Displays structured data in tabular format. Data provided via T
 | Leitura simples e com o mínimo de elementos visuais | ml-data-table, ml-data-table-minimal, ml-responsive-table, ml-view-table |
 | Seleção de várias linhas para ações em lote | ml-advanced-data-table, ml-lcrud-detail-grid |
 | Agrupar registros por uma dimensão | ml-advanced-data-table, ml-grouping-table, ml-pivot-table |
-| Editar valores diretamente na tabela | ml-inline-edit-table, ml-lcrud-detail-grid |
-| Colunas móveis, redimensionáveis e ações de linha | ml-lcrud-detail-grid |
+| Editar valores diretamente na tabela | ml-inline-edit-table |
+| Colunas móveis, redimensionáveis e ações de linha | ml-inline-edit-table |
 | Abrir detalhes somente quando necessário | ml-lazy-record-detail-table, ml-lcrud-detail-grid |
 | Análise cruzada de métricas e dimensões | ml-grouping-table, ml-pivot-table |
 | Exibir dados em telas estreitas ou móveis | ml-responsive-data-table, ml-responsive-table |
-| Fluxo completo de criação, edição e exclusão | ml-inline-edit-table, ml-lcrud-detail-grid |
+| Tela de configurações ou tabela base com poucos campos (até 4): incluir, corrigir e tirar de uso na própria linha | ml-inline-edit-table |
+| Cadastro com muitos campos: a lista abre a ficha do registro para incluir e corrigir | ml-record-form-table |
+| Consultar os detalhes de um registro ao lado da lista, sem incluir nem corrigir | ml-side-detail-table |
 
 ## Molecules (13)
 
@@ -80,7 +84,7 @@ Group objective: Displays structured data in tabular format. Data provided via T
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-data-table-minimal.js';\`
 - **groupviewtable--ml-grouping-table** — A table that groups rows according to a user-selected column, displaying collapsible group headers above each set of rows. The grouping column choice is restricted to columns marked as groupable in the predefined header configuration. It follows the groupViewTable group contract, supporting selection, sorting, pagination, editing propagation, loading, empty, error, and disabled states.
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-grouping-table.js';\`
-- **groupviewtable--ml-inline-edit-table** — Presents tabular records with per-row inline editing and a complete record workflow — edit, save, cancel, delete and create — driven by controls the page supplies. It owns the editing MODE and the placement and visibility of those controls; the page owns the VALUES. It also sorts, paginates, selects rows, and lets a user reorder and resize columns for the session.
+- **groupviewtable--ml-inline-edit-table** — Table for keeping short records: creates and corrects each record on its own row, with save, cancel, delete and custom row actions such as retire or restore. The page supplies the values; it also sorts, paginates and selects rows.
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-inline-edit-table.js';\`
 - **groupviewtable--ml-lazy-record-detail-table** — Presents records in a sortable, pageable table with on-demand expandable detail rows, following the groupViewTable contract for table content, selection, states, events, and accessibility.
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-lazy-record-detail-table.js';\`
@@ -88,7 +92,7 @@ Group objective: Displays structured data in tabular format. Data provided via T
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-lcrud-detail-grid.js';\`
 - **groupviewtable--ml-pivot-table** — Provide a pivot table interface that interprets dynamic table intent through column sorting and externally controlled group expansion. It renders tabular data with headers, body, and footer while delegating calculations, groupings, and aggregation logic to the consumer.
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-pivot-table.js';\`
-- **groupviewtable--ml-record-form-table** — Presents records in a sortable, paginated table with optional selection and record actions, and temporarily replaces that list with a detailed record form for viewing and maintenance, following the groupViewTable contract while the consuming page supplies record content, data updates, and persistence.
+- **groupviewtable--ml-record-form-table** — Table for keeping records with many fields: opening a record replaces the list with its form, and returning restores the list as it was. Custom row actions such as retire or restore stay on the row. The page supplies the content and the values.
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-record-form-table.js';\`
 - **groupviewtable--ml-responsive-data-table** — Presents data in an accessible, responsive tabular listing using the groupViewTable contract, with optional captions, sorting, row selection, pagination, loading, empty, editing, disabled, and error states.
   Import: \`import '/_102040_/l2/molecules/groupviewtable/ml-responsive-data-table.js';\`

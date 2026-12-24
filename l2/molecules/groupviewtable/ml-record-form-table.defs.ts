@@ -12,7 +12,7 @@ export const layoutConfig = {
 export const skill = `# Metadata
 - TagName: groupviewtable--ml-record-form-table
 # Objective
-Presents records in a sortable, paginated table with optional selection and record actions, and temporarily replaces that list with a detailed record form for viewing and maintenance, following the groupViewTable contract while the consuming page supplies record content, data updates, and persistence.
+Table for keeping records with many fields: opening a record replaces the list with its form, and returning restores the list as it was. Custom row actions such as retire or restore stay on the row. The page supplies the content and the values.
 # Responsibilities
 - Presents the supplied caption, header, body, footer, rows, header cells, and data cells as the record list, with the table as the primary list-view element.
 - Shows an action column after the data columns when row actions are supplied for a record or new-record draft, visually distinguishing and grouping the available record controls.
