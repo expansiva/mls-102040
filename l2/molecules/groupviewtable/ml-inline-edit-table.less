@@ -186,5 +186,101 @@ groupviewtable--ml-inline-edit-table {
     }
   }
 
+  // Above 640px the label and the value wrapper take no part in layout.
+  .ml-card-label {
+    display: none;
+  }
+
+  .ml-cell-value {
+    display: contents;
+  }
+
+  .ml-table-scroll {
+    max-width: 100%;
+  }
+
+  // Each row becomes a card: one column per line, actions at the foot. Cell nodes stay put.
+  @media (max-width: 640px) {
+    .ml-table-scroll {
+      overflow-x: hidden;
+    }
+
+    table,
+    thead,
+    tbody,
+    tfoot,
+    tr,
+    th,
+    td {
+      display: block;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: 100%;
+    }
+
+    table {
+      width: 100% !important;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tbody tr,
+    tfoot tr {
+      margin: 0 0 0.75rem;
+      border: var(--ml-border-width, 1px) var(--ml-border-style, solid) var(--border-default, #e2e8f0);
+      border-radius: var(--radius-medium, 8px);
+      box-shadow: var(--shadow-small, 0 1px 3px rgba(0, 0, 0, 0.1));
+    }
+
+    tbody td {
+      display: grid;
+      grid-template-columns: minmax(5rem, 35%) minmax(0, 1fr);
+      gap: 0.5rem;
+      align-items: start;
+      border-bottom: var(--ml-border-width, 1px) var(--ml-border-style, solid) var(--border-default, #e2e8f0);
+      box-sizing: border-box;
+    }
+
+    tbody td:last-child {
+      border-bottom: 0;
+    }
+
+    .ml-card-label {
+      display: block;
+      min-width: 0;
+      font-size: var(--font-size-xs, 0.75rem);
+    }
+
+    .ml-cell-value {
+      display: block;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .ml-cell-value input,
+    .ml-cell-value select,
+    .ml-cell-value textarea {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    tbody td.ml-table-actions {
+      display: block;
+      white-space: normal;
+
+      .ml-table-action-group {
+        flex-wrap: wrap;
+      }
+
+      .ml-table-action {
+        min-width: 44px;
+        min-height: 44px;
+        justify-content: center;
+      }
+    }
+  }
+
 }
 

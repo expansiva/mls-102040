@@ -59,6 +59,8 @@ interface ParsedColumn {
  key: string;
  sortable: boolean;
  headEl: Element;
+ /** Header text captured while it still lives in the source. The live slot moves it into the `<th>`. */
+ label: string;
  /**
   * Position of the column in the SOURCE (inside `<TableHeader>`), which is the position of the
   * matching cell in `ParsedRow.cellEls`. `parsedColumns` is never reordered: the VISUAL order is
@@ -203,6 +205,8 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
  // Not reactive: they change during the drag and must not schedule a render on their own.
  private resizeStartX = 0;
  private resizeStartWidth = 0;
+ /** Header text kept after the live slot empties `<TableHead>`. Width changes must not rebuild cells. */
+ private columnLabels = new Map<string, string>();
 
  // ===========================================================================
  // LIFECYCLE
@@ -287,12 +291,18 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
  // `key` shared the empty key, and therefore shared the same entry in `columnWidths` — resizing
  // one resized them all. The group contract asks for `key` on `<TableHead>`; the fallback is for
  // markup that did not comply.
- this.parsedColumns = heads.map((head, index) => ({
- key: head.getAttribute('key') || `column-${index}`,
+ this.parsedColumns = heads.map((head, index) => {
+ const key = head.getAttribute('key') || `column-${index}`;
+ const fresh = (head.textContent || '').trim();
+ if (fresh) this.columnLabels.set(key, fresh);
+ return {
+ key,
  sortable: head.hasAttribute('sortable'),
  headEl: head,
+ label: fresh || this.columnLabels.get(key) || '',
  index,
- }));
+ };
+ });
  }
 
  private parseRows() {
@@ -393,14 +403,20 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
  this.columnOrder = keys;
  }
 
+ /** Up to 640px the row is a card: column order and width are not gestures there. */
+ private narrowCard(): boolean {
+ return typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches;
+ }
+
  private handleColumnDragStart(event: DragEvent, key: string) {
- if (this.disabled || !event.dataTransfer) return;
+ if (this.disabled || this.narrowCard() || !event.dataTransfer) return;
  event.dataTransfer.setData('text/plain', key);
  event.dataTransfer.effectAllowed = 'move';
  }
 
  private handleColumnDrop(event: DragEvent, targetKey: string) {
  event.preventDefault();
+ if (this.narrowCard()) return;
  this.moveColumn(event.dataTransfer?.getData('text/plain') || '', targetKey);
  }
 
@@ -411,7 +427,7 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
   * to the minimum width on the first pixel of the drag, instead of starting from its current width.
   */
  private handleResizeStart(event: PointerEvent, key: string) {
- if (this.disabled) return;
+ if (this.disabled || this.narrowCard()) return;
  const header = (event.currentTarget as HTMLElement).closest('th');
  if (!header) return;
 
@@ -1346,7 +1362,13 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
  }
 
  private renderCell(cell: Element | undefined, col: ParsedColumn): TemplateResult {
- return html` <td class="${cn(this.getCellClasses(), cell?.getAttribute('data-class') ||'')}" style=${this.columnStyle(col) || nothing} role="cell">${this.renderLiveSlotFrom(cell)}</td> `;
+ const label = col.label;
+ return html`
+ <td class="${cn(this.getCellClasses(), cell?.getAttribute('data-class') ||'')}" style=${this.columnStyle(col) || nothing} role="cell" data-label=${label || nothing}>
+ ${label ? html`<span class="ml-card-label ml-label text-xs font-medium" aria-hidden="true">${label}</span>` : nothing}
+ <div class="ml-cell-value">${this.renderLiveSlotFrom(cell)}</div>
+ </td>
+ `;
  }
 
  private renderEmpty(): TemplateResult {
@@ -1618,7 +1640,7 @@ export class MlInlineEditTableMolecule extends MoleculeAuraElement {
  aria-busy=${this.anyRowSaving() ? 'true' : 'false'}
  @keydown=${this.handleKeyDown}
  >
- <div class="overflow-x-auto">
+ <div class="ml-table-scroll overflow-x-auto">
  <table class="${this.getTableClasses()}" role="table">
  ${this.renderCaption()} ${this.renderHeader()} ${this.loading ? this.renderLoading() : this.renderBody()}
  ${this.renderFooter()}

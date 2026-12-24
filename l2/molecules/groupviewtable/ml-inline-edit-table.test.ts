@@ -3,9 +3,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
+import less from 'less';
 
 test('save-status keeps the row and the draft open until loading then success', async (context) => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
@@ -199,6 +200,176 @@ test('save-status keeps the row and the draft open until loading then success', 
     await status('novo', 'success');
     state = await see();
     assert.equal(state.draft, false);
+
+    await page.close();
+  } finally {
+    await browser.close();
+  }
+});
+
+test('a narrow row is a card and the typed value stays when the width changes', async (context) => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
+  const playwrightPath = path.join(root, 'tools/browser/node_modules/playwright/index.mjs');
+  if (!existsSync(playwrightPath)) {
+    context.skip('Local Playwright is not installed');
+    return;
+  }
+  const { chromium } = await import(pathToFileURL(playwrightPath).href);
+  if (!existsSync(chromium.executablePath())) {
+    context.skip('Local Chromium is not installed');
+    return;
+  }
+  const lessPath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'ml-inline-edit-table.less');
+  const css = (await less.render(readFileSync(lessPath, 'utf8'), { filename: lessPath })).css;
+  const result = await build({
+    stdin: {
+      contents: `
+        import '/_102040_/l2/molecules/groupviewtable/ml-inline-edit-table.ts';
+        const head = '<TableHeader><TableRow><TableHead key="name">Nome</TableHead><TableHead key="price">Preco</TableHead></TableRow></TableHeader>';
+        const actions = '<RowActions><RowAction action="edit">Editar</RowAction><RowAction action="save">Salvar</RowAction><RowAction action="cancel">Cancelar</RowAction></RowActions>';
+        const draftActions = '<RowActions><RowAction action="save">Salvar</RowAction><RowAction action="cancel">Cancelar</RowAction></RowActions>';
+        const row = '<TableRow key="a"><TableCell><input class="nome" value="Alpha"></TableCell><TableCell>Plano mensal da academia</TableCell>' + actions + '</TableRow>';
+        const draft = '<NewRecordRow key="novo"><TableCell><input class="nome" value=""></TableCell><TableCell><input class="preco" value=""></TableCell>' + draftActions + '</NewRecordRow>';
+        const footer = '<TableFooter><RowAction action="new">Novo</RowAction></TableFooter>';
+        window.mount = () => {
+          const host = document.createElement('div');
+          document.body.replaceChildren(host);
+          const el = document.createElement('groupviewtable--ml-inline-edit-table');
+          el.innerHTML = head + '<TableBody>' + row + '</TableBody>' + footer + draft;
+          host.append(el);
+          return true;
+        };
+        window.clickText = (text) => {
+          const node = Array.from(document.querySelectorAll('[data-ml-table-control]')).find((el) => (el.textContent || '').includes(text) && !el.classList.contains('ml-row-action-hidden'));
+          node?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+          return !!node;
+        };
+        window.keepNome = () => {
+          const input = document.querySelector('tr[data-row-key="a"] input.nome');
+          window.kept = input;
+          return !!input;
+        };
+        window.measure = () => {
+          const host = document.querySelector('groupviewtable--ml-inline-edit-table');
+          const box = host.getBoundingClientRect();
+          const visible = (el) => {
+            const style = getComputedStyle(el);
+            if (style.display === 'none' || style.visibility === 'hidden') return false;
+            const rect = el.getBoundingClientRect();
+            return rect.width > 0 || rect.height > 0;
+          };
+          const clipped = Array.from(host.querySelectorAll('td, input, .ml-table-action, .ml-card-label')).filter((el) => {
+            if (!visible(el)) return false;
+            const rect = el.getBoundingClientRect();
+            return rect.right > box.right + 1 || rect.left < box.left - 1;
+          }).length;
+          const labels = Array.from(host.querySelectorAll('tr[data-row-key="a"] .ml-card-label, tr.ml-table-draft-row .ml-card-label')).filter(visible).map((el) => el.textContent);
+          const action = Array.from(host.querySelectorAll('tr[data-row-key="a"] .ml-table-action')).find(visible);
+          const actionRect = action ? action.getBoundingClientRect() : null;
+          const cells = Array.from(host.querySelectorAll('tr[data-row-key="a"] td')).filter(visible);
+          const lastCell = cells[cells.length - 1];
+          const input = document.querySelector('tr[data-row-key="a"] input.nome');
+          return {
+            clipped,
+            scroll: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+            labels,
+            actionH: actionRect ? actionRect.height : 0,
+            actionsAtFoot: !!(actionRect && lastCell && action.closest('td') === lastCell),
+            thead: getComputedStyle(host.querySelector('thead')).display,
+            table: getComputedStyle(host.querySelector('table')).display,
+            value: input ? input.value : '',
+            same: input === window.kept,
+          };
+        };
+      `,
+      resolveDir: root,
+      loader: 'ts',
+    },
+    bundle: true,
+    write: false,
+    format: 'iife',
+    platform: 'browser',
+    tsconfigRaw: { compilerOptions: { experimentalDecorators: true, useDefineForClassFields: false } },
+    plugins: [{ name: 'project aliases', setup(plugin) {
+      plugin.onResolve({ filter: /^\/_\d+_\// }, args => ({
+        path: (() => {
+          const file = path.join(root, `mls-${args.path.slice(2, 8)}`, args.path.slice(10));
+          const candidates = [file, file.replace(/\.js$/, '.ts'), `${file}.ts`];
+          return candidates.find((candidate) => existsSync(candidate)) ?? file;
+        })(),
+      }));
+    } }],
+  });
+
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto('about:blank');
+    await page.addStyleTag({ content: 'html,body{margin:0} groupviewtable--ml-inline-edit-table{display:block;max-width:100%}' });
+    await page.addStyleTag({ content: css });
+    await page.addScriptTag({ content: result.outputFiles[0].text });
+    const fit = async (width: number) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.waitForTimeout(50);
+      return page.evaluate(() => (window as any).measure());
+    };
+    await page.setViewportSize({ width: 900, height: 800 });
+    await page.evaluate(() => (window as any).mount());
+    await page.waitForTimeout(50);
+    const wide = await fit(900);
+    assert.equal(wide.thead, 'table-header-group');
+    assert.equal(wide.table, 'table');
+    assert.deepEqual(wide.labels, []);
+
+    for (const width of [390, 360]) {
+      const read = await fit(width);
+      assert.equal(read.scroll, false, `scroll ${width}`);
+      assert.equal(read.clipped, 0, `clipped ${width}`);
+      assert.deepEqual(read.labels, ['Nome', 'Preco']);
+      assert.equal(read.actionsAtFoot, true);
+      assert.ok(read.actionH >= 44, `action ${read.actionH}`);
+    }
+
+    await fit(900);
+    await page.evaluate(() => (window as any).clickText('Editar'));
+    await page.waitForTimeout(50);
+    await page.evaluate(() => {
+      const input = document.querySelector('tr[data-row-key="a"] input.nome') as HTMLInputElement;
+      input.value = 'Musculacao';
+      (window as any).kept = input;
+    });
+    const edited = await fit(390);
+    assert.equal(edited.scroll, false);
+    assert.equal(edited.clipped, 0);
+    assert.equal(edited.same, true);
+    assert.equal(edited.value, 'Musculacao');
+    assert.ok(edited.actionH >= 44);
+
+    const tightEdit = await fit(360);
+    assert.equal(tightEdit.scroll, false);
+    assert.equal(tightEdit.clipped, 0);
+    assert.equal(tightEdit.value, 'Musculacao');
+
+    await page.evaluate(() => (window as any).clickText('Novo'));
+    await page.waitForTimeout(50);
+    const draft = await fit(390);
+    assert.equal(draft.scroll, false);
+    assert.equal(draft.clipped, 0);
+    const draftLabels = await page.evaluate(() => Array.from(document.querySelectorAll('tr.ml-table-draft-row .ml-card-label')).map((el) => el.textContent));
+    assert.deepEqual(draftLabels, ['Nome', 'Preco']);
+    const draftAction = await page.evaluate(() => {
+      const el = document.querySelector('tr.ml-table-draft-row .ml-table-action') as HTMLElement;
+      return el.getBoundingClientRect().height;
+    });
+    assert.ok(draftAction >= 44);
+    const draftTight = await fit(360);
+    assert.equal(draftTight.scroll, false);
+    assert.equal(draftTight.clipped, 0);
+
+    const back = await fit(900);
+    assert.equal(back.thead, 'table-header-group');
+    assert.equal(back.table, 'table');
+    assert.equal(back.value, 'Musculacao');
 
     await page.close();
   } finally {
