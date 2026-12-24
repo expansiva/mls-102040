@@ -31,8 +31,7 @@ groupviewtable--ml-record-form-table {
 
   .ml-table-head:focus-visible,
   .ml-pagination-button:focus-visible,
-  .ml-back-button:focus-visible,
-  .ml-row-action:focus-visible {
+  .ml-back-button:focus-visible {
     outline: var(--ml-focus-ring-width, 2px) solid var(--focus-ring, rgba(59,130,246,.4));
     outline-offset: 2px;
   }
@@ -94,9 +93,17 @@ groupviewtable--ml-record-form-table {
 
   .ml-table-head.ml-actions-column {
     color: var(--text-strong, #1c1b1f);
+    background: var(--surface-alt-bg, #f5f5f5);
+    border-bottom: var(--ml-border-width, 1px) var(--ml-border-style, solid) var(--border-default, #e2e8f0);
+    border-left: 0;
+    text-align: left;
   }
 
-  .ml-row-action,
+  .ml-row-action {
+    display: inline-flex;
+    align-items: center;
+  }
+
   .ml-pagination-button,
   .ml-back-button {
     color: var(--selected-text, #3b82f6);
@@ -110,7 +117,6 @@ groupviewtable--ml-record-form-table {
   .ml-row-action.ml-action-hidden {
   display: none;
   }
-  .ml-row-action:hover:not(.ml-disabled),
   .ml-pagination-button:hover:not(:disabled),
   .ml-back-button:hover:not(:disabled) {
     background: var(--button-primary-bg, #3b82f6);
